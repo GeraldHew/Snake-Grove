@@ -6,7 +6,7 @@ workflows:
     instance_type: mac_mini_m2
     max_build_duration: 45
     integrations:
-      app_store_connect: GDLV-Apple   # must match the API key name saved in Codemagic
+      app_store_connect: Snake Grove Key   # must match the API key name saved in Codemagic
     environment:
       groups:
         - code-signing                     # holds the secret CERTIFICATE_PRIVATE_KEY
