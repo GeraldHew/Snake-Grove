@@ -1,0 +1,8 @@
+{
+  "appId": "com.snakegrove.app",
+  "appName": "Snake Grove",
+  "webDir": "www",
+  "backgroundColor": "#0f4438",
+  "ios": { "contentInset": "never", "scrollEnabled": false, "allowsLinkPreview": false },
+  "plugins": { "SystemBars": { "style": "DARK" } }
+}

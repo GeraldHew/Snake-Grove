@@ -1,0 +1,42 @@
+# Builds Snake Grove on a Mac in the cloud and sends it to TestFlight.
+# Start it by hand in Codemagic: Start new build > "Snake Grove to TestFlight".
+workflows:
+  ios-testflight:
+    name: Snake Grove to TestFlight
+    instance_type: mac_mini_m2
+    max_build_duration: 45
+    integrations:
+      app_store_connect: Snake Grove Key   # must match the API key name saved in Codemagic
+    environment:
+      groups:
+        - code-signing                     # holds the secret CERTIFICATE_PRIVATE_KEY
+      vars:
+        BUNDLE_ID: com.snakegrove.app      # must match the Bundle ID registered with Apple
+      node: 24
+      xcode: 27.2
+    scripts:
+      - name: Install the app tools
+        script: npm ci
+      - name: Copy the game into the iPhone project
+        script: npx cap sync ios
+      - name: Set the bundle ID and build number
+        script: |
+          PROJECT=ios/App/App.xcodeproj/project.pbxproj
+          sed -i '' "s/PRODUCT_BUNDLE_IDENTIFIER = .*;/PRODUCT_BUNDLE_IDENTIFIER = $BUNDLE_ID;/" "$PROJECT"
+          sed -i '' "s/CURRENT_PROJECT_VERSION = .*;/CURRENT_PROJECT_VERSION = $PROJECT_BUILD_NUMBER;/" "$PROJECT"
+      - name: Get the signing files from Apple
+        script: |
+          keychain initialize
+          app-store-connect fetch-signing-files "$BUNDLE_ID" --type IOS_APP_STORE --create
+          keychain add-certificates
+          xcode-project use-profiles --project ios/App/App.xcodeproj
+      - name: Build the app
+        script: xcode-project build-ipa --project ios/App/App.xcodeproj --scheme App
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: false        # internal testers get each build without this
+        submit_to_app_store: false         # you press Submit yourself when it is ready
