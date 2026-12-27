@@ -50,6 +50,7 @@ h1{margin:0;text-align:center;font-size:clamp(40px,12.500vw,56px);line-height:.9
 .seg [aria-pressed=true]{background:#fff6df;color:#43200a}
 .seg+div{text-align:center;margin-top:6px;color:var(--soft)}
 #start{min-height:62px;font-size:24px}#start small{display:block;font-size:15px;font-weight:700}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}.modes button{min-height:50px;font-size:18px}
 .nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:4px}
 .nav button{background:var(--deep);border-radius:17px;padding:9px 4px 7px;display:grid;justify-items:center;gap:2px;font-weight:700;line-height:1.2;box-shadow:inset 0 2px 0 #ffffff12}
 .nav .i{color:var(--mango)}
@@ -63,7 +64,7 @@ h1{margin:0;text-align:center;font-size:clamp(40px,12.500vw,56px);line-height:.9
 <div class="tops"><button class="mid purse" id="purse" aria-label="Open the shop"><span class="coin"></span><span class="coins">0</span></button><button class="sq gear" aria-label="Settings"><svg class="i" aria-hidden="true"><use href="#i-gear"/></svg></button></div>
 <div class="art"><svg id="hero" viewBox="0 0 400 236" role="img" aria-label="A snake curled round a mango"></svg><h1>Snake Grove</h1></div>
 <div style="display:grid;gap:12px"><div id="diff"></div>
-<button class="big" id="start">Play<small id="next"></small></button><button class="mid" id="endless" style="min-height:50px;font-size:18px">Endless mode</button>
+<button class="big" id="start">Play<small id="next"></small></button><div class="modes"><button class="mid" id="endless">Endless</button><button class="mid" id="arena">Arena</button></div>
 <div class="nav"><button id="levels"><svg class="i" aria-hidden="true"><use href="#i-grid"/></svg>Levels</button><button id="shop"><svg class="i" aria-hidden="true"><use href="#i-bag"/></svg>Shop</button><button id="ranks"><svg class="i" aria-hidden="true"><use href="#i-cup"/></svg>Top 10</button></div></div>
 </main>
 <style>
@@ -79,6 +80,8 @@ h1{margin:0;text-align:center;font-size:clamp(40px,12.500vw,56px);line-height:.9
 .bed{position:relative;width:max(var(--b),240px);justify-self:center;aspect-ratio:1;background:var(--pot);border-radius:24px;padding:9px;box-shadow:inset 0 4px 0 #e67a4c,inset 0 -5px 0 #96391d,0 8px 0 var(--deep);touch-action:none}
 canvas{display:block;width:100%;height:100%;border-radius:15px;touch-action:none}
 .nowall.nowall{background:#e9c98a;box-shadow:inset 0 4px 0 #f6dfae,inset 0 -5px 0 #c99f58,0 8px 0 var(--deep)}
+#arank{position:absolute;left:15px;top:15px;margin:0;padding:5px 9px;list-style:none;background:#0a3229b8;border-radius:12px;font-size:13px;line-height:1.35;pointer-events:none;min-width:98px}
+#arank li{display:grid;grid-template-columns:9px 1fr auto;gap:6px;align-items:center}#arank i{width:9px;height:9px;border-radius:50%}#arank .you{color:var(--mango)}#arank b{font-variant-numeric:tabular-nums}
 #gaps i{position:absolute;background:#e9c98a;box-shadow:inset 0 0 0 1px #c99f58}
 .over{position:absolute;inset:9px;border-radius:15px;display:grid;place-content:center;justify-items:center;gap:8px;text-align:center;background:#0a3229e0;padding:12px;animation:in .18s ease-out}
 @keyframes in{from{opacity:0;transform:scale(.97)}}
@@ -92,16 +95,23 @@ canvas{display:block;width:100%;height:100%;border-radius:15px;touch-action:none
 .pad button{background:var(--mango);border-radius:18px;box-shadow:0 4px 0 #c47d10,inset 0 2px 0 #ffe08a;display:grid;place-items:center;touch-action:none}
 .pad button:active{transform:translateY(3px);box-shadow:0 1px 0 #c47d10}
 .pad svg{width:28px;fill:#43200a}
+#game{touch-action:none}
+#stick{--d:calc(2*clamp(48px,8.5dvh,64px) + 11px);position:relative;width:var(--d);height:var(--d);margin:4px auto 0;border-radius:50%;background:var(--deep);box-shadow:inset 0 0 0 4px #1c5b48,0 5px 0 #07271f;touch-action:none}
+#stick b{position:absolute;inset:0}#stick b::before{content:"";position:absolute;left:50%;top:9px;width:0;height:0;margin-left:-8px;border:8px solid transparent;border-top:0;border-bottom:10px solid var(--mango)}
+#stick b:nth-child(2){transform:rotate(90deg)}#stick b:nth-child(3){transform:rotate(180deg)}#stick b:nth-child(4){transform:rotate(270deg)}
+#knob{position:absolute;left:28%;top:28%;width:44%;height:44%;border-radius:50%;background:var(--mango);box-shadow:0 4px 0 #c47d10,inset 0 3px 0 #ffe08a;transition:transform .07s}
+[data-steer=stick] .pad,[data-steer=pad] #stick{display:none}
 [data-d=up]{grid-area:1/2}[data-d=left]{grid-area:2/1}[data-d=down]{grid-area:2/2}[data-d=right]{grid-area:2/3}[data-d=right] svg{transform:rotate(90deg)}[data-d=down] svg{transform:rotate(180deg)}[data-d=left] svg{transform:rotate(-90deg)}
 @media(max-width:679px) and (max-height:720px){.over{gap:4px}.over h2{font-size:25px}.stars svg{width:36px}}
 @media(min-width:680px){body[data-view=game]{display:grid;align-content:center}#game{min-height:0;--b:min(100vw - 300px,100dvh - 44px,680px);grid-template-columns:auto 236px;grid-template-rows:auto auto 1fr;column-gap:24px;row-gap:16px;padding:16px}
-.bed{grid-area:1/1/4/2}.hud{flex-wrap:wrap;justify-content:space-between}.what{order:3;flex:1 0 100%}.pts{order:4;text-align:left}.pts b{font-size:44px}.pad{align-self:end;grid-template-columns:repeat(3,minmax(0,72px));grid-auto-rows:60px;margin-bottom:10px}}
+.bed{grid-area:1/1/4/2}.hud{flex-wrap:wrap;justify-content:space-between}.what{order:3;flex:1 0 100%}.pts{order:4;text-align:left}.pts b{font-size:44px}#stick{align-self:end;--d:150px;margin-bottom:10px}.pad{align-self:end;grid-template-columns:repeat(3,minmax(0,72px));grid-auto-rows:60px;margin-bottom:10px}}
 </style>
 <main id="game">
 <div class="hud"><button class="sq" id="pause" aria-label="Pause"><svg class="i" aria-hidden="true"><use href="#i-pause"/></svg></button><div class="what"><div id="info"></div><div id="sub"></div></div><div class="pts"><b id="score">0</b><span>points</span></div><button class="sq gear" aria-label="Settings"><svg class="i" aria-hidden="true"><use href="#i-gear"/></svg></button></div>
 <div class="prog"><svg class="i" aria-hidden="true"><use href="#i-mango"/></svg><span id="best">0</span><div class="track" id="track"><i id="fill"></i></div><span><span class="coin"></span><span class="coins">0</span></span></div>
 <div class="bed"><div id="gaps" aria-hidden="true"></div><canvas id="board" tabindex="0" aria-label="Snake game board"></canvas>
-<div class="over" id="over"><div class="stars" id="stars" hidden></div><h2 id="title">Ready?</h2><p id="msg"></p><button class="big" id="go">Play</button><div class="acts"><button class="mid" id="alt" hidden></button><button class="mid" id="toHome"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg>Home</button></div></div></div>
+<ol id="arank" aria-label="Leaders" hidden></ol><div class="over" id="over"><div class="stars" id="stars" hidden></div><h2 id="title">Ready?</h2><p id="msg"></p><button class="big" id="go">Play</button><div class="acts"><button class="mid" id="alt" hidden></button><button class="mid" id="toHome"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg>Home</button></div></div></div>
+<div id="stick" aria-hidden="true"><b></b><b></b><b></b><b></b><i id="knob"></i></div>
 <div class="pad" aria-label="Direction pad"><button data-d="up" aria-label="Up"><svg viewBox="0 0 24 24"><path d="M10.3 5.6a2 2 0 0 1 3.4 0l7 11.3a2 2 0 0 1-1.7 3H5a2 2 0 0 1-1.7-3z"/></svg></button><button data-d="left" aria-label="Left"><svg viewBox="0 0 24 24"><path d="M10.3 5.6a2 2 0 0 1 3.4 0l7 11.3a2 2 0 0 1-1.7 3H5a2 2 0 0 1-1.7-3z"/></svg></button><button data-d="down" aria-label="Down"><svg viewBox="0 0 24 24"><path d="M10.3 5.6a2 2 0 0 1 3.4 0l7 11.3a2 2 0 0 1-1.7 3H5a2 2 0 0 1-1.7-3z"/></svg></button><button data-d="right" aria-label="Right"><svg viewBox="0 0 24 24"><path d="M10.3 5.6a2 2 0 0 1 3.4 0l7 11.3a2 2 0 0 1-1.7 3H5a2 2 0 0 1-1.7-3z"/></svg></button></div>
 </main>
 <style>
@@ -134,7 +144,7 @@ dialog[open]{animation:in .18s ease-out}
 .item .own{background:#fff6df}
 </style>
 <dialog id="dl" aria-labelledby="dlh"><div class="top"><h2 id="dlh">Levels</h2><button class="x" aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
-<div class="seg" id="worlds" role="group" aria-label="World"></div><p id="about"></p><div id="diff2">On <b id="now"></b>: <span id="got"></span></div><div class="lv" id="lv"></div><h3>Combos</h3><div>After a mango, a ring shows how long you have to eat the next one. Keep it going for up to 5 times the points.</div><h3>Roads</h3><div>Sandy roads run through the wall. Take one and you come out on the opposite side. They open at random spots, blink, then move.</div><h3>Power-ups</h3><div class="pw" id="pw"></div></dialog>
+<div class="seg" id="worlds" role="group" aria-label="World"></div><p id="about"></p><div id="diff2">On <b id="now"></b>: <span id="got"></span></div><div class="lv" id="lv"></div><h3>Combos</h3><div>After a mango, a ring shows how long you have to eat the next one. Keep it going for up to 5 times the points.</div><h3>Rival snakes</h3><div>They roam on Hard, and in the Wild world on Medium. They are slower than you, but touching one ends the run.</div><h3>Roads</h3><div>Sandy roads run through the wall. Take one and you come out on the opposite side. They open at random spots, blink, then move.</div><h3>Power-ups</h3><div class="pw" id="pw"></div></dialog>
 <style>
 #rows{list-style:none;margin:12px 0;padding:0;display:grid;gap:5px}
 #rows li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:8px;align-items:center;background:var(--deep);border-radius:12px;padding:7px 14px;font-weight:700;font-size:18px;overflow-wrap:anywhere}
@@ -146,14 +156,15 @@ dialog[open]{animation:in .18s ease-out}
 #who{font:inherit;font-size:18px;min-height:46px;width:100%;border:0;border-radius:12px;padding:4px 14px;background:#fff6df;color:#33100a}
 #who:focus-visible{outline:3px solid var(--mango);outline-offset:2px}
 #form button{background:var(--mango);color:#43200a;border-radius:12px;font-weight:800;padding:4px 22px}
-#join{margin:4px 0 10px}#clear{display:block;margin:6px auto 0}#clear[hidden]{display:none}
+#join{margin:4px 0 10px}#world{border-radius:16px;margin:4px 0 10px}#wrank{margin:0 0 8px;background:var(--mango);color:#43200a}#wmsg{margin:8px 0 0}#wmsg:empty{display:none}#clear{display:block;margin:6px auto 0}#clear[hidden]{display:none}
 </style>
 <dialog id="dr" aria-labelledby="drh"><div class="top"><h2 id="drh">Top 10</h2><button class="x" aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
 <form id="form" hidden><b id="mine"></b><label for="who">Your name</label><div><input id="who" maxlength="12" autocomplete="off"><button>Save</button></div></form>
 <div id="diff3"></div><ol id="rows"></ol><p id="none">No scores here yet. Be the first.</p>
-<button class="wide" id="join">Play for the top 10</button><div>Endless mode with walls on. Scores stay on this device.</div><button class="mid" id="clear"></button></dialog>
+<div id="world" hidden><button class="wide" id="wrank">World ranking</button><button class="mid" id="srank" style="width:100%">Star ranking</button><p id="wmsg" role="status"></p></div>
+<button class="wide" id="join">Play for the top 10</button><div>Endless mode with walls on. This list stays on this iPhone.</div><button class="mid" id="clear"></button></dialog>
 <dialog id="dt" aria-labelledby="dth"><div class="top"><h2 id="dth">Settings</h2><button class="x" aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div><div class="set">
-<button role="switch" id="sound"><span>Sound</span><i></i></button><button role="switch" id="buzz"><span>Vibration</span><i></i></button><button role="switch" id="look"><span>Pixel look<small>Dark blocks on a pale screen, like the old phones</small></span><i></i></button><button role="switch" id="walls"><span>Walls in endless mode<small>Needed for the top 10. Changing this restarts an endless game.</small></span><i></i></button></div></dialog>
+<button role="switch" id="sound"><span>Sound</span><i></i></button><button role="switch" id="buzz"><span>Vibration<small>Turn it off and on to feel a test buzz</small></span><i></i></button><button role="switch" id="steer"><span>Joystick<small>Slide your thumb anywhere to steer. Off shows arrow buttons.</small></span><i></i></button><button role="switch" id="look"><span>Pixel look<small>Dark blocks on a pale screen, like the old phones</small></span><i></i></button><button role="switch" id="walls"><span>Walls in endless mode<small>Needed for the top 10. Changing this restarts an endless game.</small></span><i></i></button><small style="text-align:center;margin-top:4px">Game version 1.7</small></div></dialog>
 <dialog id="ds" aria-labelledby="dsh"><div class="top"><h2 id="dsh">Shop</h2><b><span class="coin"></span><span class="coins"></span></b><button class="x" aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
 <div>Earn coins from mangoes, stars and finished levels.</div><h3>Snakes</h3><div class="items" id="skins"></div><h3>Gardens</h3><div class="items" id="gardens"></div></dialog>
 <script src="native.js"></script>
@@ -164,12 +175,12 @@ let g = cv.getContext('2d');
 const DIR = {up:[0,-1], down:[0,1], left:[-1,0], right:[1,0]};
 const KEYS = {ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',KeyW:'up',KeyS:'down',KeyA:'left',KeyD:'right'};
 /* name, ms per step, points per mango, coin multiplier, steps per beetle move, what it means */
-const SPEEDS = [['Easy',185,1,1,4,'Slow, and you start with a shield.'],['Medium',135,2,1.5,3,'Normal speed and 1.5 times the coins.'],['Hard',95,3,2,2,'Fast, no shields, and double coins.']];
+const SPEEDS = [['Easy',185,1,1,4,'Slow, and you start with a shield.'],['Medium',135,2,1.5,3,'Normal speed and 1.5 times the coins.'],['Hard',118,3,2,2,'Rival snakes, no shields, and double coins.']];
 
 /* r: rocks and p: ponds are [x, y, width, height]; b: beetle paths are [x1, y1, x2, y2]; open: no walls.
    Keep row 8 from x 4 to 12 clear, because the snake starts there. */
 const LEVELS = [
-  {n:'First bites', goal:6, tip:'Steer with a swipe, the pad or arrow keys. Roads in the wall lead to the opposite side.'},
+  {n:'First bites', goal:6, tip:'Slide your thumb anywhere to steer, or use the arrow keys. Roads in the wall lead to the opposite side.'},
   {n:'Four stones', goal:8, tip:'Rocks end the run. Eat again before the ring round a mango runs out to build a combo.', r:[[3,3,2,2],[12,3,2,2],[3,12,2,2],[12,12,2,2]]},
   {n:'Twin hedges', goal:8, tip:'Power-ups start here. Grab the round tokens.', r:[[5,4,7,1],[5,12,7,1]]},
   {n:'No fences', goal:9, tip:'Leave one side and you come back on the other.', open:1, r:[[8,1,1,4],[8,12,1,4]]},
@@ -289,6 +300,7 @@ const FRUITS = {
   chilli:['Chilli', '#d8232a', 'Speeds you up for a few seconds, with double points.', 40],
   durian:['Durian', '#7a7a12', 'Worth ten mangoes, but it vanishes quickly.', 24],
   lychee:['Lychee', '#c22752', 'Makes your snake four squares shorter.', 40],
+  dragon:['Dragon fruit', '#c2187a', 'Rocks, ponds, gates and beetles vanish for 10 seconds.', 45],
 };
 const COMBO = 15, HOT = 45;   // steps allowed between mangoes, and steps a chilli lasts
 /* id: name, price, rim, body, stripe, band colour */
@@ -307,7 +319,7 @@ const STAR = on => `<svg class="${on ? 'on' : ''}" viewBox="0 0 24 24" aria-hidd
 const stars3 = n => [1,2,3].map(i => STAR(i <= n)).join('');
 const still = matchMedia('(prefers-reduced-motion:reduce)');
 
-let opt = {speed:0, walls:true, pixel:false, sound:true, buzz:true, mode:'levels', lvl:0, skin:'coral', garden:'meadow'}, best = {}, coins = 0, owned = [], stars = [[], [], []], part = 0, pick = 0, ranks = null, due = null, mine = null, who = '';   // stars[difficulty][level]
+let opt = {stick:matchMedia('(pointer:coarse)').matches, speed:0, walls:true, pixel:false, sound:true, buzz:true, mode:'levels', lvl:0, skin:'coral', garden:'meadow'}, best = {}, coins = 0, owned = [], stars = [[], [], []], part = 0, pick = 0, ranks = null, due = null, mine = null, who = '';   // stars[difficulty][level]
 try {
   const s = JSON.parse(localStorage.getItem('snake-grove') || '{}');
   opt = {...opt, ...s.opt}; best = s.best || {}; coins = s.coins | 0; owned = s.owned || []; ranks = s.ranks2; who = s.who || ''; stars = s.stars3 || [[], s.stars || [], []];   // stars from before difficulties count as Medium
@@ -316,18 +328,25 @@ if (!SPEEDS[opt.speed]) opt.speed = 0; if (!LEVELS[opt.lvl]) opt.lvl = 0; if (!S
 ranks ||= [[], [], []];
 const save = () => { const all = JSON.stringify({opt, best, coins, owned, stars3:stars, ranks2:ranks, who}); try { localStorage.setItem('snake-grove', all); } catch {} native.keep(all); };
 const key = () => opt.speed + (opt.walls ? 'w' : 'o');
+const allStars = () => stars.flat().reduce((n, v) => n + (v || 0), 0);
 const pay = n => { part += n * SPEEDS[opt.speed][3]; coins += Math.floor(part); part %= 1; };
 const cleared = i => stars.some(d => d[i]);
 const L = () => opt.mode === 'levels' ? LEVELS[opt.lvl] : null;
 const walled = () => L() ? !L().open : opt.walls;
 
-let snake, dir, queue, food, bonus, item, eaten, score, steps, tailWas, state, held, grace, shield, pow, bugs, solid = new Set(), track = new Set(), fly = null, acc = 0, last = 0, treat = null, combo = 0, left = 0, bits = [], pops = [], holes = new Map(), gates = [], page = 0, roads = [];
+let snake, dir, queue, food, bonus, item, eaten, score, steps, tailWas, state, held, grace, shield, pow, bugs, solid = new Set(), track = new Set(), fly = null, acc = 0, last = 0, treat = null, combo = 0, left = 0, bits = [], pops = [], holes = new Map(), gates = [], page = 0, roads = [], rivals = [], groups = [], ghost = new Set();
 
 function lay() {
   solid = new Set(); track = new Set(); const l = L() || {};
   for (const [x, y, w, h] of [...l.r || [], ...l.p || []]) for (let i = 0; i < w; i++) for (let j = 0; j < h; j++) solid.add((x + i) + ',' + (y + j));
   const line = ([a, b, c, d]) => Array.from({length:Math.max(Math.abs(c - a), Math.abs(d - b)) + 1}, (_, i) => [a + Math.sign(c - a) * i, b + Math.sign(d - b) * i]);
   const loop = ([x, y, w, h]) => [...line([x, y, x + w - 1, y]), ...line([x + w - 1, y + 1, x + w - 1, y + h - 1]), ...line([x + w - 2, y + h - 1, x, y + h - 1]), ...line([x, y + h - 2, x, y + 1])];
+  /* touching rocks and ponds form one group, so they come back together after a dragon fruit */
+  groups = []; const rest = new Set(solid); ghost = new Set();
+  for (const c of solid) if (rest.delete(c)) {
+    const all = [c]; for (const q of all) { const [x, y] = q.split(',').map(Number); for (const k of [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]]) if (rest.delete(k.join())) all.push(k.join()); }
+    groups.push(new Set(all));
+  }
   bugs = [...(l.b || []).map(b => [line(b), false]), ...(l.o || []).map(o => [loop(o), true])].map(([path, round]) => {
     const [x, y] = path[0]; for (const c of path) track.add(c.join());
     return {path, round, i:0, s:1, x, y, px:x, py:y, dx:path[1][0] - x, dy:path[1][1] - y};
@@ -336,12 +355,48 @@ function lay() {
   gates = (l.g || []).map(([x, y, w, h], i) => ({cells:Array.from({length:w * h}, (_, k) => [x + k % w, y + Math.floor(k / w)]), at:i * 13, shut:false, warn:false}));
   paper = null;
 }
+/* a group stays away while the snake is on it or about to enter it */
+function settle() {
+  const [x, y] = snake[0], [a, b] = DIR[dir], near = [...snake, [x + a, y + b], [x + 2 * a, y + 2 * b]].map(p => p.join());
+  if (pow.clear) ghost = new Set(groups); else for (const q of ghost) if (!near.some(c => q.has(c))) ghost.delete(q);
+}
+const rock = (x, y) => { const c = x + ',' + y; if (!solid.has(c)) return false; for (const q of ghost) if (q.has(c)) return false; return true; };
+
+/* rival snakes: half your speed, they wander, keep off the edge, and never move next to your head */
+const LONG = 5, wanted = () => { const l = L(); return opt.speed === 2 ? (l ? (opt.lvl < 2 ? 0 : opt.lvl < 40 ? 1 : 2) : 1) : opt.speed === 1 && l && opt.lvl >= 80 ? 1 : 0; };
+function shut(x, y) {
+  const c = x + ',' + y; if (x < 1 || y < 1 || x > N - 2 || y > N - 2 || solid.has(c) || track.has(c) || snake.some(p => p[0] === x && p[1] === y)) return true;
+  for (const h of holes.keys()) { const [a, b] = h.split(','); if (Math.abs(a - x) < 2 && Math.abs(b - y) < 2) return true; }
+  return gates.some(q => q.cells.some(p => p[0] === x && p[1] === y)) || [food, bonus?.p, item?.p, treat?.p].some(p => p && p[0] === x && p[1] === y);
+}
+const onRival = (x, y) => rivals.some(r => r.cells.some(p => p[0] === x && p[1] === y));
+function addRival() {
+  const [hx, hy] = snake[0], spots = [];
+  for (let x = 1; x < N - 1; x++) for (let y = 1; y < N - 1; y++) for (const [a, b] of Object.values(DIR)) {
+    const cells = Array.from({length:LONG}, (_, i) => [x - a * i, y - b * i]);
+    if (cells.every(([p, q]) => !shut(p, q) && !onRival(p, q) && Math.abs(p - hx) + Math.abs(q - hy) > 5 && !(eaten === 0 && q === 8)) && !shut(x + a, y + b)) spots.push(cells);
+  }
+  if (spots.length) rivals.push({cells:spots[Math.floor(Math.random() * spots.length)], tail:null, at:-9});
+}
+function roam() {
+  if (steps % 2) return;
+  const [hx, hy] = snake[0], nx = hx + DIR[dir][0], ny = hy + DIR[dir][1];
+  for (const r of rivals) {
+    const [x, y] = r.cells[0], go = [x - r.cells[1][0], y - r.cells[1][1]];
+    const ok = (a, b) => !shut(a, b) && !(a === nx && b === ny) && Math.abs(a - hx) + Math.abs(b - hy) > 1 && !rivals.some(q => q.cells.some((p, i) => p[0] === a && p[1] === b && !(q === r && i === LONG - 1)));
+    const exits = (a, b) => Object.values(DIR).filter(([p, q]) => ok(a + p, b + q)).length;
+    const list = Object.values(DIR).filter(([a, b]) => ok(x + a, y + b)).map(d => ({d, w:Math.min(exits(x + d[0], y + d[1]), 2) * 2 + (d[0] === go[0] && d[1] === go[1] ? 1.6 : 0) + Math.random() * 2})).sort((a, b) => b.w - a.w);
+    if (!list.length) { r.cells.reverse(); r.tail = null; r.at = -9; continue; }
+    r.cells.unshift([x + list[0].d[0], y + list[0].d[1]]); r.tail = r.cells.pop(); r.at = steps;
+  }
+}
+
 /* roads: gaps two squares wide through the wall, one pair left and right, one pair top and bottom.
    Each pair opens at a random spot and moves to another one when its time is up. */
 const ROAD = 80, WARN = 12;
 function openRoad(side, old) {
   const at = (i, far) => (side ? [far ? N - 1 : 0, i] : [i, far ? N - 1 : 0]).join(), busy = new Set([...solid, ...holes.keys(), ...gates.flatMap(g => g.cells.map(c => c.join()))]);
-  const spots = []; for (let i = 0; i < N - 1; i++) if (Math.abs(i - (old ?? -9)) > 2 && ![0, 1].some(k => busy.has(at(i + k, 0)) || busy.has(at(i + k, 1)))) spots.push(i);
+  const spots = []; for (let i = 2; i < N - 3; i++) if (Math.abs(i - (old ?? -9)) > 2 && ![0, 1].some(k => busy.has(at(i + k, 0)) || busy.has(at(i + k, 1)))) spots.push(i);
   return spots.length ? spots[Math.floor(Math.random() * spots.length)] : old ?? null;
 }
 function layRoads() { roads = walled() ? [true, false].map((side, i) => ({side, at:openRoad(side), left:ROAD - i * ROAD / 2})).filter(r => r.at !== null) : []; signs(); }
@@ -373,20 +428,24 @@ function swing() {
   const next = [snake[0][0] + DIR[dir][0], snake[0][1] + DIR[dir][1]], busy = c => [next, ...snake].some(p => p[0] === c[0] && p[1] === c[1]);
   for (const g of gates) { const t = (steps + g.at) % 42; g.warn = t >= 19 && t < 26; g.shut = t >= 26 && (g.shut || !g.cells.some(busy)); }
 }
-const barred = (x, y) => gates.some(g => g.shut && g.cells.some(c => c[0] === x && c[1] === y));
+const barred = (x, y) => !pow.clear && gates.some(g => g.shut && g.cells.some(c => c[0] === x && c[1] === y));
 function free() {
-  const used = new Set([...solid, ...track, ...holes.keys(), ...gates.flatMap(g => g.cells.map(c => c.join())), ...snake.map(p => p.join())]);
+  const used = new Set([...solid, ...track, ...holes.keys(), ...gates.flatMap(g => g.cells.map(c => c.join())), ...rivals.flatMap(r => r.cells.map(c => c.join())), ...snake.map(p => p.join())]);
   for (const p of [food, bonus?.p, item?.p, treat?.p]) if (p) used.add(p.join());
   const cells = [], ok = (x, y) => (walled() ? x >= 0 && y >= 0 && x < N && y < N : true) && !solid.has((x + N) % N + ',' + (y + N) % N);
   for (let x = 0; x < N; x++) for (let y = 0; y < N; y++)
     if (!used.has(x + ',' + y) && ok(x + 1, y) + ok(x - 1, y) + ok(x, y + 1) + ok(x, y - 1) > 1) cells.push([x, y]);
-  return cells.length ? cells[Math.floor(Math.random() * cells.length)] : null;
+  /* food beside the wall or in a corner leaves no time to turn, so those squares are used only when nothing else is left */
+  const edge = v => v < 2 || v > N - 3, rim = v => v < 1 || v > N - 2;
+  const easy = cells.filter(([x, y]) => !rim(x) && !rim(y) && !(edge(x) && edge(y))), pool = easy.length ? easy : cells;
+  return pool.length ? pool[Math.floor(Math.random() * pool.length)] : null;
 }
 function reset() {
+  if (arena()) return arenaReset();
   due = null;
   snake = [[7,8],[6,8],[5,8],[4,8]]; dir = 'right'; queue = []; tailWas = null; held = false; grace = 0; shield = opt.speed === 0;
-  pow = {slow:0, magnet:0, double:0, hot:0}; treat = null; combo = left = 0; bits = []; pops = []; bonus = item = fly = null; eaten = score = steps = 0; food = [12, 8]; acc = 0; state = 'ready';
-  lay(); layRoads();
+  pow = {slow:0, magnet:0, double:0, hot:0, clear:0}; treat = null; combo = left = 0; bits = []; pops = []; bonus = item = fly = null; eaten = score = steps = 0; food = [12, 8]; acc = 0; state = 'ready';
+  lay(); layRoads(); rivals = []; for (let i = wanted(); i--;) addRival();
 }
 let act = null, act2 = null, home = false;   // home: the opening screen, the one place to choose a difficulty
 function show(title, msg, btn, go, alt, go2, won) {
@@ -414,25 +473,28 @@ function hero() {
 }
 function fresh() {
   home = false; document.body.dataset.view = 'game'; reset(); const l = L();
-  if (l) show('Level ' + (opt.lvl + 1) + ': ' + l.n, 'Eat ' + l.goal + ' mangoes. ' + (l.tip || 'Take short routes to earn three stars.'), 'Play', play);
+  if (arena()) show('Arena', 'Two minutes against five computer snakes. Eat fruit for points. Touch another snake and you are out, so make them crash into you!', 'Play', play);
+  else if (l) show('Level ' + (opt.lvl + 1) + ': ' + l.n, 'Eat ' + l.goal + ' mangoes. ' + (l.tip || 'Take short routes to earn three stars.'), 'Play', play);
   else show('Endless mode', 'Eat again before the ring round a mango runs out to build a combo.', 'Play', play);
   ui();
 }
-const stepMs = () => Math.max(SPEEDS[opt.speed][1] * .62, SPEEDS[opt.speed][1] - eaten * 1.2) * (pow.slow ? 1.6 : 1) * (pow.hot ? .7 : 1);
+const stepMs = () => arena() ? PACE[opt.speed] : Math.max(SPEEDS[opt.speed][1] * .62, SPEEDS[opt.speed][1] - eaten * 1.2) * (pow.slow ? 1.6 : 1) * (pow.hot ? .7 : 1);
 let shown = '';
 function ui() {
   const l = L();
   $('score').textContent = score; $('best').textContent = l ? eaten + '/' + l.goal : 'Best ' + (best[key()] || 0);
   $('track').className = l ? 'track' : 'track off'; $('fill').style.width = l ? eaten / l.goal * 100 + '%' : 0;
   document.querySelectorAll('.coins').forEach(e => e.textContent = coins);
-  const on = Object.keys(pow).filter(k => pow[k]).map(k => { const f = POWERS[k] || FRUITS.chilli; return [f[0] + ' ' + Math.ceil(pow[k] * stepMs() / 1000) + 's', f[1]]; });
+  const on = Object.keys(pow).filter(k => pow[k]).map(k => { const f = POWERS[k] || FRUITS[k === 'clear' ? 'dragon' : 'chilli']; return [f[0] + ' ' + Math.ceil(pow[k] * stepMs() / 1000) + 's', f[1]]; });
   if (shield) on.unshift(['Shield', POWERS.shield[1]]);
   if (combo > 1) on.unshift(['Combo ' + combo + 'x', '#b8321a']);
   $('info').textContent = l ? 'Level ' + (opt.lvl + 1) + ': ' + l.n : 'Endless mode';
   const sub = on.length && state === 'run' ? on.map(([t, c]) => `<i style="background:${c}">${t}</i>`).join('') : SPEEDS[opt.speed][0];
   if (sub !== shown) $('sub').innerHTML = shown = sub;
-  for (const [id, v] of [['sound', opt.sound], ['buzz', opt.buzz], ['look', opt.pixel], ['walls', opt.walls]]) $(id).setAttribute('aria-checked', !!v);
+  for (const [id, v] of [['sound', opt.sound], ['buzz', opt.buzz], ['steer', opt.stick], ['look', opt.pixel], ['walls', opt.walls]]) $(id).setAttribute('aria-checked', !!v);
+  document.body.dataset.steer = opt.stick ? 'stick' : 'pad';
   $('pause').disabled = state !== 'run';
+  $('arank').hidden = !arena() || home; if (arena() && !home) arenaUi();
 }
 let ac, out;
 /* browsers only let sound start from a tap, click or key press, so it is switched on there */
@@ -467,7 +529,7 @@ function pause() {
 function goLevel(i) { opt.mode = 'levels'; opt.lvl = i; save(); fresh(); }
 function end(won) {
   state = 'over'; act = act2 = null; ui();
-  if (!won) { shake(7); opt.buzz && native.buzz('HEAVY'); burst(snake[0], ['#fff6df', SKINS[opt.skin][4], SKINS[opt.skin][2]], 16); }
+  if (!won) { shake(7); opt.buzz && native.buzz('crash'); burst(snake[0], ['#fff6df', SKINS[opt.skin][4], SKINS[opt.skin][2]], 16); }
   beep(...(won ? [523,659,784,1047] : [330,247,165]));
   if (won || still.matches) finish(won); else setTimeout(() => state === 'over' && $('over').hidden && finish(won), 500);
 }
@@ -476,13 +538,13 @@ function finish(won) {
   if (l && won) {
     const per = steps / eaten, par = l.par || 14, got = per <= par ? 3 : per <= par * 1.45 ? 2 : 1, had = stars[opt.speed][opt.lvl] || 0, was = coins;
     pay((had ? 0 : 20) + Math.max(0, got - had) * 10); const prize = coins - was;
-    stars[opt.speed][opt.lvl] = Math.max(had, got); save();
+    stars[opt.speed][opt.lvl] = Math.max(had, got); save(); native.rank('stars', allStars());
     const more = opt.lvl + 1 < LEVELS.length;
     show('Level complete!', (prize ? 'You earned ' + prize + ' bonus coins. ' : '') + (got < 3 ? 'Shorter routes earn more stars.' : 'Perfect run.'),
       more ? 'Next level' : 'See all levels', more ? () => goLevel(opt.lvl + 1) : openLevels, 'Replay', again, got);
   } else if (l) show('Game over', 'You ate ' + eaten + ' of ' + l.goal + ' mangoes.', 'Try again', again, 'Choose a level', openLevels);
   else {
-    const record = score > (best[key()] || 0); if (record) best[key()] = score; save();
+    const record = score > (best[key()] || 0); if (record) best[key()] = score; save(); if (opt.walls) native.rank(opt.speed, score);
     const list = ranks[opt.speed], place = list.filter(e => e.s >= score).length + 1, top = score > 0 && place <= 10, title = won ? 'Garden cleared!' : 'Game over';
     if (top && opt.walls) { due = {s:score, d:opt.speed}; mine = null; show(title, 'You scored ' + score + '. That is number ' + place + ' in the ' + SPEEDS[opt.speed][0] + ' top 10!', 'Save my score', () => openRanks(opt.speed), 'Play again without saving', again); }
     else show(title, 'You scored ' + score + '.' + (record ? ' That is your best with these settings.' : '') + (top ? ' Turn walls on to enter the top 10.' : ''), 'Play again', again, 'Choose a level', openLevels);
@@ -497,17 +559,19 @@ function turn(d) {
   if (state !== 'run') play();
 }
 function step() {
+  if (arena()) return arenaStep();
   dir = queue.shift() || dir; steps++;
   for (const k in pow) if (pow[k]) pow[k]--;
+  settle();
   let [x, y] = snake[0]; x += DIR[dir][0]; y += DIR[dir][1];
   let crash = walled() && (x < 0 || y < 0 || x >= N || y >= N) && !onRoad(x, y);
   x = (x + N) % N; y = (y + N) % N;
   if (!crash && holes.has(x + ',' + y)) [x, y] = holes.get(x + ',' + y);
   const hit = p => p && p[0] === x && p[1] === y;
   const ate = hit(food) || pow.magnet > 0 && food && Math.max(Math.abs(food[0] - x), Math.abs(food[1] - y)) < 3;
-  crash ||= solid.has(x + ',' + y) || barred(x, y) || bugs.some(b => b.x === x && b.y === y) || snake.some((p, i) => hit(p) && (ate || i < snake.length - 1));
+  crash ||= rock(x, y) || barred(x, y) || onRival(x, y) || !pow.clear && bugs.some(b => b.x === x && b.y === y) || snake.some((p, i) => hit(p) && (ate || i < snake.length - 1));
   if (crash) {
-    if (shield) { shield = false; grace = 10; beep(200, 400); shake(4); opt.buzz && native.buzz('HEAVY'); pop(snake[0], 'Shield used'); }
+    if (shield) { shield = false; grace = 10; beep(200, 400); shake(4); opt.buzz && native.buzz('crash'); pop(snake[0], 'Shield used'); }
     if (!grace) return end();
     grace--; held = true; crawl(); return ui();
   }
@@ -517,33 +581,35 @@ function step() {
   if (ate) {
     if (!hit(food)) fly = {p:food, n:0};
     tailWas = null; eaten++; combo = Math.min(combo + 1, 5); left = COMBO; score += pts * combo; pay(k); save();
-    const up = 2 ** ((combo - 1) / 6); beep(587 * up, 880 * up); opt.buzz && native.buzz(combo > 2 ? 'MEDIUM' : 'LIGHT');
+    const up = 2 ** ((combo - 1) / 6); beep(587 * up, 880 * up); opt.buzz && native.buzz(combo > 2 ? 'combo' : 'eat');
     burst(food, ['#ffc93f', '#f08a12', '#fff3b8'], 7 + combo * 3); pop(food, '+' + pts * combo, combo > 1 ? combo + 'x' : ''); food = null;
     if (L() && eaten >= L().goal) return end(true);
     if (eaten % 5 === 0 && !bonus) { const p = free(); if (p) bonus = {p, left:40}; }
     if (eaten % 4 === 2 && !item && (!L() || opt.lvl > 1)) { const p = free(), all = Object.keys(POWERS).filter(n => n !== 'shield' || !shield && opt.speed < 2); if (p) item = {p, k:all[Math.floor(Math.random() * all.length)], left:60}; }
     if (!treat && eaten > 2 && (!L() || opt.lvl > 4) && Math.random() < .28) {
-      const p = free(), all = Object.keys(FRUITS).filter(n => n !== 'lychee' || snake.length > 8), n = all[Math.floor(Math.random() * all.length)];
+      const p = free(), all = Object.keys(FRUITS).filter(n => n === 'lychee' ? snake.length > 8 : n === 'dragon' ? solid.size + gates.length + bugs.length > 0 && !pow.clear : true), n = all[Math.floor(Math.random() * all.length)];
       if (p) treat = {p, k:n, left:FRUITS[n][3]};
     }
+    if (!L() && opt.speed === 2 && eaten % 15 === 0 && rivals.length < 3) addRival();
     food = free();
     if (!food) return end(true);
   } else tailWas = snake.pop();
   if (bonus) {
-    if (hit(bonus.p)) { const n = pts * (3 + Math.ceil(bonus.left / 8)); score += n; pay(5 * k); save(); burst(bonus.p, ['#d6286b', '#ffd9e6'], 18); pop(bonus.p, '+' + n); bonus = null; beep(784, 988, 1319); }
+    if (hit(bonus.p)) { const n = pts * (3 + Math.ceil(bonus.left / 8)); score += n; pay(5 * k); save(); burst(bonus.p, ['#d6286b', '#ffd9e6'], 18); pop(bonus.p, '+' + n); bonus = null; beep(784, 988, 1319); opt.buzz && native.buzz('treat'); }
     else if (--bonus.left <= 0) bonus = null;
   }
   if (item) {
-    if (hit(item.p)) { if (item.k === 'shield') shield = true; else pow[item.k] = POWERS[item.k][3]; burst(item.p, [POWERS[item.k][1], '#fff'], 14); pop(item.p, POWERS[item.k][0]); item = null; beep(440, 587, 880); opt.buzz && native.buzz('MEDIUM'); }
+    if (hit(item.p)) { if (item.k === 'shield') shield = true; else pow[item.k] = POWERS[item.k][3]; burst(item.p, [POWERS[item.k][1], '#fff'], 14); pop(item.p, POWERS[item.k][0]); item = null; beep(440, 587, 880); opt.buzz && native.buzz('treat'); }
     else if (--item.left <= 0) item = null;
   }
   if (treat) {
     if (hit(treat.p)) {
       const f = treat.k; burst(treat.p, [FRUITS[f][1], '#fff6df'], 18);
       if (f === 'chilli') { pow.hot = HOT; pop(treat.p, 'Chilli!'); beep(700, 900, 1100); }
+      if (f === 'dragon') { pow.clear = Math.round(10000 / stepMs()); settle(); pop(treat.p, 'All clear!'); beep(523, 698, 880, 1175); }
       if (f === 'durian') { score += pts * 10; pop(treat.p, '+' + pts * 10); beep(523, 784, 1047, 1319); }
       if (f === 'lychee') { for (const c of snake.splice(Math.max(4, snake.length - 4))) burst(c, [SKINS[opt.skin][4], '#ffd9e6'], 6); tailWas = null; pop(treat.p, 'Shorter'); beep(988, 784, 587); }
-      treat = null; opt.buzz && native.buzz('MEDIUM');
+      treat = null; opt.buzz && native.buzz('treat');
     } else if (--treat.left <= 0) treat = null;
   }
   crawl(); ui();
@@ -568,7 +634,7 @@ function effects(dt) {
   }
 }
 function crawl() {
-  swing(); moveRoads();
+  swing(); moveRoads(); roam();
   for (const b of bugs) {
     b.px = b.x; b.py = b.y; if (steps % SPEEDS[opt.speed][4]) continue;
     const n = b.path.length; let i = b.i + b.s;
@@ -643,10 +709,29 @@ function fruit(k, x, y) {
     for (const [R, c] of [[.46, '#6f7a14'], [.36, '#a8b02c']]) { g.fillStyle = c; g.beginPath(); for (let i = 0; i < 26; i++) { const a = i * Math.PI / 13, q = i % 2 ? R * .76 : R; g.lineTo(Math.cos(a) * q, Math.sin(a) * q * .94 + .02); } g.closePath(); g.fill(); }
     for (const [a, b] of [[-.14,-.1],[.1,-.12],[-.02,.06],[.18,.08],[-.18,.14],[.05,.22]]) { g.fillStyle = '#e4e37a'; g.beginPath(); g.moveTo(a, b - .07); g.lineTo(a + .05, b + .03); g.lineTo(a - .05, b + .03); g.fill(); }
   }
+  if (k === 'dragon') {
+    for (const [x, y, a] of [[-.3, .12, -2.3], [.3, .12, -.8], [-.32, -.12, -2.2], [.32, -.12, -.95], [-.14, -.32, -1.9], [.14, -.32, -1.2]]) { g.save(); g.translate(x, y); g.rotate(a); g.fillStyle = '#7fc241'; g.beginPath(); g.moveTo(-.06, -.09); g.lineTo(.23, 0); g.lineTo(-.06, .09); g.fill(); g.restore(); }
+    oval(0, .04, .35, .38, '#a1115f'); oval(-.02, .02, .3, .33, '#ec3f97'); oval(.05, .1, .18, .2, '#fff4fa');
+    for (const [a, b] of [[0,.02],[.1,.05],[.02,.14],[.12,.17],[-.03,.23],[.08,.26]]) dot(a, b, .025, '#2a0d1c');
+  }
   if (k === 'lychee') {
     dot(0, .04, .38, '#a01c42'); dot(-.02, .01, .33, '#e2486f'); for (const [a, b] of [[-.16,-.1],[.04,-.16],[.18,-.02],[-.06,.04],[-.2,.12],[.1,.16],[-.04,.24]]) dot(a, b, .045, '#ffb3c6');
     oval(.14, -.36, .2, .08, '#1f7a4d', -.35); g.strokeStyle = '#6b4a1e'; g.lineWidth = .06; g.beginPath(); g.moveTo(0, -.3); g.lineTo(-.06, -.48); g.stroke();
   }
+  g.restore();
+}
+function drawRival(q, t) {
+  const c = q.cells, [ax, ay] = c[1], [bx, by] = c[0];
+  if (opt.pixel) { c.forEach(([x, y], i) => { g.strokeStyle = g.fillStyle = '#23291c'; g.lineWidth = .16; g.strokeRect(x + .14, y + .14, .72, .72); if (!i) g.fillRect(x + .34, y + .34, .32, .32); }); return; }
+  const hx = ax + (bx - ax) * t, hy = ay + (by - ay) * t, trace = (w, color, o = 0) => {
+    g.beginPath(); g.moveTo(hx + .5 + o, hy + .5 + o * 2); for (let i = 1; i < c.length; i++) g.lineTo(c[i][0] + .5 + o, c[i][1] + .5 + o * 2);
+    if (q.tail) { const e = c.at(-1); g.lineTo(q.tail[0] + (e[0] - q.tail[0]) * t + .5 + o, q.tail[1] + (e[1] - q.tail[1]) * t + .5 + o * 2); }
+    g.lineWidth = w; g.strokeStyle = color; g.lineCap = g.lineJoin = 'round'; g.stroke();
+  };
+  trace(.72, '#0a322933', .07); trace(.78, '#17172a'); trace(.6, '#45476b'); trace(.16, '#ff6464');
+  g.save(); g.translate(hx + .5, hy + .5); g.rotate(Math.atan2(by - ay, bx - ax));
+  oval(.06, 0, .52, .47, '#17172a'); oval(.06, 0, .44, .4, '#45476b');
+  for (const s of [-1, 1]) { dot(.16, s * .25, .16, '#ffe86b'); dot(.22, s * .24, .07, '#17172a'); g.strokeStyle = '#17172a'; g.lineWidth = .1; g.beginPath(); g.moveTo(.02, s * .42); g.lineTo(.34, s * .17); g.stroke(); }
   g.restore();
 }
 function beetle(b, t) {
@@ -677,14 +762,16 @@ function head(t) {
   if (snake[1][0] + d[0] !== snake[0][0] || snake[1][1] + d[1] !== snake[0][1]) one(snake[0][0] - d[0] * (1 - t), snake[0][1] - d[1] * (1 - t));
 }
 /* ground, ponds and rocks do not move, so they are drawn once and kept */
-var paper;
+var paper, props;
 function ground() {
-  paper = document.createElement('canvas'); paper.width = paper.height = cv.width;
+  paper = document.createElement('canvas'); props = document.createElement('canvas'); paper.width = paper.height = props.width = props.height = cv.width;
   const main = g, l = L() || {}; g = paper.getContext('2d'); g.scale(cv.width / N, cv.width / N);
+  const land = g, things = props.getContext('2d'); things.scale(cv.width / N, cv.width / N);
   if (opt.pixel) {
-    g.fillStyle = '#cdd3b4'; g.fillRect(0, 0, N, N); g.fillStyle = '#5d654c';
+    g.fillStyle = '#cdd3b4'; g.fillRect(0, 0, N, N); g = things; g.fillStyle = '#5d654c';
     for (const [x, y, w, h] of l.r || []) for (let i = 0; i < w; i++) for (let j = 0; j < h; j++) { g.fillRect(x + i + .04, y + j + .04, .42, .42); g.fillRect(x + i + .54, y + j + .54, .42, .42); g.fillRect(x + i + .54, y + j + .04, .42, .42); g.fillRect(x + i + .04, y + j + .54, .42, .42); }
     for (const [x, y, w, h] of l.p || []) for (let j = 0; j < h * 3; j++) g.fillRect(x + (j % 2) * .2, y + j / 3 + .1, w - .2, .14);
+    g = land;
     (l.h || []).forEach(([a, b, c, d], i) => { for (const [x, y] of [[a, b], [c, d]]) { g.fillStyle = '#23291c'; g.fillRect(x, y, 1, 1); g.fillStyle = '#cdd3b4'; if (i) { g.fillRect(x + .18, y + .18, .64, .64); g.fillStyle = '#23291c'; g.fillRect(x + .36, y + .36, .28, .28); } else g.fillRect(x + .2, y + .2, .6, .6); } });
     g = main; return;
   }
@@ -696,6 +783,7 @@ function ground() {
     if (h === 11) { for (let i = 0; i < 5; i++) dot(x + .5 + Math.cos(i * 1.257) * .13, y + .5 + Math.sin(i * 1.257) * .13, .09, petal); dot(x + .5, y + .5, .07, '#ffc23d'); }
   }
   const box = (x, y, w, h, r, c) => { g.fillStyle = c; g.beginPath(); g.roundRect(x, y, w, h, r); g.fill(); };
+  g = things;
   for (const [x, y, w, h] of l.p || []) {
     box(x, y, w, h, .42, '#1c5f8c'); box(x + .1, y + .16, w - .2, h - .26, .34, '#3f9fd0');
     g.strokeStyle = '#a6dcf2'; g.lineWidth = .07; g.lineCap = 'round'; g.beginPath(); g.moveTo(x + .4, y + .4); g.lineTo(x + 1.1, y + .4); g.stroke();
@@ -704,6 +792,7 @@ function ground() {
   for (const [x, y, w, h] of l.r || []) for (let i = 0; i < w; i++) for (let j = 0; j < h; j++) {
     const X = x + i, Y = y + j; box(X + .1, Y + .2, .9, .84, .3, '#0a322940'); box(X + .02, Y + .04, .96, .92, .3, '#5c5a66'); box(X + .06, Y + .06, .86, .7, .26, '#918e9c'); oval(X + .36, Y + .26, .2, .09, '#c9c6d2', -.2);
   }
+  g = land;
   (l.h || []).forEach(([a, b, c, d], i) => { for (const [x, y] of [[a, b], [c, d]]) {
     oval(x + .5, y + .55, .56, .5, '#0a322940'); oval(x + .5, y + .5, .54, .47, ['#ff8a3c', '#9a6bf0'][i]); oval(x + .5, y + .52, .42, .35, '#5a3418'); oval(x + .5, y + .56, .34, .26, '#24130a');
     for (let k = 0; k < 6; k++) dot(x + .5 + Math.cos(k * 1.047) * .48, y + .5 + Math.sin(k * 1.047) * .41, .06, '#ffffffb0');
@@ -723,19 +812,28 @@ function fence() {
   }
 }
 function draw(t) {
+  if (arena()) return arenaDraw(t);
   if (!paper || paper.width !== cv.width) ground();
   g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(paper, 0, 0); g.setTransform(cv.width / N, 0, 0, cv.height / N, 0, 0);
-  drawRoads(); fence();
+  /* while a dragon fruit works, everything it cleared stays as a faint outline, and flickers before it returns */
+  const u = cv.width / N, faint = pow.clear > 0 && pow.clear * stepMs() < 2600 && steps % 2 ? .55 : .17;
+  if (!ghost.size) g.drawImage(props, 0, 0, N, N);
+  else {
+    g.globalAlpha = faint; g.drawImage(props, 0, 0, N, N); g.globalAlpha = 1;
+    for (const q of groups) if (!ghost.has(q)) for (const c of q) { const [x, y] = c.split(',').map(Number); g.drawImage(props, x * u, y * u, u, u, x, y, 1, 1); }
+  }
+  drawRoads(); g.globalAlpha = pow.clear ? faint : 1; fence(); g.globalAlpha = 1;
+  for (const q of rivals) drawRival(q, Math.min(1, (steps - q.at + t) / 2));
   if (opt.pixel) {
     const px = (p, list, c = '#23291c') => { g.fillStyle = c; for (const [a, b] of list) g.fillRect(p[0] + a / 3, p[1] + b / 3, .33, .33); };
     g.fillStyle = '#23291c'; snake.forEach(([x, y]) => g.fillRect(x + .06, y + .06, .88, .88));
     px(snake[0], [[1,1]], '#cdd3b4'); if (shield || grace) { g.strokeStyle = '#23291c'; g.lineWidth = .1; g.strokeRect(snake[0][0] - .15, snake[0][1] - .15, 1.3, 1.3); }
     if (food) { px(food, [[1,0],[0,1],[2,1],[1,2]]); if (left) ring(food, left / COMBO, '#23291c'); }
-    if (treat && (treat.left > 10 || treat.left % 2)) px(treat.p, {chilli:[[2,0],[1,1],[2,1],[0,2],[1,2]], durian:[[0,0],[1,0],[2,0],[0,1],[2,1],[0,2],[1,2],[2,2]], lychee:[[1,0],[0,1],[1,1],[2,1],[1,2]]}[treat.k]);
+    if (treat && (treat.left > 10 || treat.left % 2)) px(treat.p, {chilli:[[2,0],[1,1],[2,1],[0,2],[1,2]], durian:[[0,0],[1,0],[2,0],[0,1],[2,1],[0,2],[1,2],[2,2]], lychee:[[1,0],[0,1],[1,1],[2,1],[1,2]], dragon:[[0,0],[2,0],[1,1],[0,2],[1,2],[2,2]]}[treat.k]);
     if (bonus && (bonus.left > 12 || bonus.left % 2)) px(bonus.p, [[0,0],[2,0],[1,1],[0,2],[2,2]]);
     if (item && (item.left > 12 || item.left % 2)) token(item.k, ...item.p);
-    for (const b of bugs) px([b.x, b.y], [[0,0],[1,0],[2,0],[1,1],[0,2],[1,2],[2,2]]);
-    return;
+    g.globalAlpha = pow.clear ? faint : 1; for (const b of bugs) px([b.x, b.y], [[0,0],[1,0],[2,0],[1,1],[0,2],[1,2],[2,2]]);
+    g.globalAlpha = 1; return;
   }
   if (food) { mango(food); if (left) ring(food, left / COMBO, '#e0431f'); }
   if (treat) { ring(treat.p, treat.left / FRUITS[treat.k][3], FRUITS[treat.k][1]); fruit(treat.k, ...treat.p); }
@@ -743,7 +841,7 @@ function draw(t) {
   if (item) { ring(item.p, item.left / 60, POWERS[item.k][1]); token(item.k, ...item.p); }
   const S = SKINS[opt.skin];
   body(t, .74, '#0a322933', .08, .16); body(t, .8, S[2]); body(t, .64, S[3]); if (S[5]) body(t, .64, S[5], 0, 0, true); body(t, .18, S[4]);
-  for (const b of bugs) beetle(b, t);
+  g.globalAlpha = pow.clear ? faint : 1; for (const b of bugs) beetle(b, t); g.globalAlpha = 1;
   head(t);
   if (fly) { const f = fly.n += .09, h = snake[0]; if (f >= 1) fly = null; else mango([fly.p[0] + (h[0] - fly.p[0]) * f, fly.p[1] + (h[1] - fly.p[1]) * f], 1 - f * .6); }
 }
@@ -772,6 +870,7 @@ function listLevels() {
 $('start').onclick = () => goLevel(upNext()); $('toHome').onclick = welcome;
 $('worlds').onclick = e => { const b = e.target.closest('[data-w]'); if (b) { page = +b.dataset.w; listLevels(); $('worlds').children[page].focus(); } };
 $('lv').onclick = e => { const b = e.target.closest('button'); if (b) { $('dl').close(); opt.speed = pick; goLevel(+b.dataset.i); } };
+$('arena').onclick = () => { opt.mode = 'arena'; save(); fresh(); };
 $('endless').onclick = () => { opt.mode = 'endless'; save(); fresh(); };
 $('pw').innerHTML = Object.keys(POWERS).map(k => `<canvas width="80" height="80" data-k="${k}"></canvas><div><b>${POWERS[k][0]}.</b> ${POWERS[k][2]}</div>`).join('');
 $('pw').innerHTML += '<h3>Fruits</h3>' + Object.keys(FRUITS).map(k => `<canvas width="80" height="80" data-f="${k}"></canvas><div><b>${FRUITS[k][0]}.</b> ${FRUITS[k][2]}</div>`).join('');
@@ -810,8 +909,11 @@ function listRanks() {
     return li;
   }));
   $('none').hidden = !!list.length; $('clear').hidden = !list.length || !!due; $('clear').textContent = 'Clear this list'; $('clear').dataset.sure = '';
+  $('world').hidden = !native.ranked || !!due; $('wmsg').textContent = ''; $('wrank').textContent = 'World ranking: ' + SPEEDS[pick][0];
   $('join').hidden = !!due; $('join').textContent = 'Play for the ' + SPEEDS[pick][0] + ' top 10';
 }
+const world = board => native.ranking(board).then(ok => { if (!ok) $('wmsg').textContent = "To see this, sign in to Game Center in your iPhone's Settings, then close and reopen the game."; });
+$('wrank').onclick = () => world(pick); $('srank').onclick = () => world('stars');
 $('ranks').onclick = () => openRanks(due ? due.d : opt.speed);
 $('diff3').onclick = e => { const b = e.target.closest('[data-s]'); if (b) { pick = +b.dataset.s; listRanks(); $('diff3').querySelector('[aria-pressed=true]').focus(); } };
 $('form').onsubmit = e => {
@@ -828,14 +930,157 @@ $('clear').onclick = () => {
   ranks[pick] = []; save(); listRanks(); $('join').focus();
 };
 
+/* ---- Arena: two minutes on a big map against five computer snakes. Most points wins. ----
+   Touching another snake, a rock or the wall knocks a snake out. Crossing your own body is fine. */
+const AW = 40, VIEW = 19, ROUND = 120000, FEAST = 80, NAMES = ['Basil', 'Noodle', 'Ziggy', 'Olive', 'Pepper'];
+const PACE = [175, 145, 125], arena = () => opt.mode === 'arena';
+let A = null;
+const at = (x, y) => y * AW + x, inside = (x, y) => x >= 0 && y >= 0 && x < AW && y < AW;
+function arenaReset() {
+  due = null; dir = 'right'; queue = []; tailWas = null; held = false; grace = 0; shield = false; snake = [[7, 8], [6, 8], [5, 8], [4, 8]]; food = bonus = item = fly = treat = null;
+  pow = {slow:0, magnet:0, double:0, hot:0, clear:0}; combo = left = eaten = score = steps = acc = 0; bits = []; pops = []; solid = new Set(); track = new Set(); holes = new Map(); gates = []; bugs = []; roads = []; rivals = []; groups = []; ghost = new Set(); paper = null; state = 'ready';
+  $('gaps').innerHTML = ''; $('gaps').parentElement.classList.remove('nowall');
+  const skins = Object.keys(SKINS).filter(k => k !== opt.skin);
+  A = {snakes:[], food:new Map(), rocks:new Set(), clock:ROUND, wins:0, cam:[20, 20]};
+  const mid = AW / 2, me = {me:true, name:'You', skin:opt.skin, d:[1, 0], cells:Array.from({length:5}, (_, i) => [mid - i, mid]), tail:null, grow:0, score:0, out:0};
+  A.snakes.push(me);
+  for (let i = 0; i < 9; i++) { const x = 3 + Math.floor(Math.random() * (AW - 8)), y = 3 + Math.floor(Math.random() * (AW - 8)); if (Math.abs(x - mid) > 5 || Math.abs(y - mid) > 3) for (const [a, b] of [[0, 0], [1, 0], [0, 1], [1, 1]]) A.rocks.add(at(x + a, y + b)); }
+  NAMES.forEach((name, i) => { const s = {name, skin:skins[i % skins.length], score:0, out:0, grow:0, tail:null, cells:[], d:[1, 0]}; A.snakes.push(s); hatch(s); });
+  feast();
+}
+/* put a computer snake somewhere open, well away from the others */
+function hatch(s) {
+  for (let tries = 0; tries < 200; tries++) {
+    const x = 6 + Math.floor(Math.random() * (AW - 12)), y = 4 + Math.floor(Math.random() * (AW - 8)), way = Math.random() < .5 ? 1 : -1, cells = Array.from({length:5}, (_, i) => [x - i * way, y]);
+    if (cells.some(([a, b]) => A.rocks.has(at(a, b))) || A.rocks.has(at(x + way, y)) || A.rocks.has(at(x + 2 * way, y))) continue;
+    if (A.snakes.some(o => o !== s && !o.out && o.cells.some(([a, b]) => Math.abs(a - x) + Math.abs(b - y) < 9))) continue;
+    Object.assign(s, {cells, d:[way, 0], tail:null, grow:0, out:0}); return true;
+  }
+  s.cells = []; s.out = 5; return false;
+}
+function feast() {
+  const busy = new Set(A.snakes.flatMap(s => s.out ? [] : s.cells.map(([x, y]) => at(x, y))));
+  for (let tries = 0; A.food.size < FEAST && tries < 300; tries++) {
+    const x = 1 + Math.floor(Math.random() * (AW - 2)), y = 1 + Math.floor(Math.random() * (AW - 2)), k = at(x, y);
+    if (!busy.has(k) && !A.rocks.has(k) && !A.food.has(k)) A.food.set(k, Math.random() < .07 ? 'durian' : 'mango');
+  }
+}
+function think(s, taken) {
+  const [x, y] = s.cells[0], level = opt.speed, me = A.snakes[0], others = A.snakes.filter(o => o !== s && !o.out);
+  const free = (a, b) => inside(a, b) && !A.rocks.has(at(a, b)) && !taken.has(at(a, b)), careless = Math.random() < [.10, .04, .015][level];
+  let goal = null, far = [7, 9, 11][level];
+  for (const [k, kind] of A.food) { const d = Math.abs(k % AW - x) + Math.abs(Math.floor(k / AW) - y) - (kind === 'durian' ? 3 : 0); if (d < far) { far = d; goal = [k % AW, Math.floor(k / AW)]; } }
+  /* on Medium and Hard, a longer snake sometimes tries to cut in front of you */
+  if (level && !me.out && s.cells.length > me.cells.length && Math.abs(me.cells[0][0] - x) + Math.abs(me.cells[0][1] - y) < 5 + level * 3 && (steps >> 4) % 3 === s.name.length % 3) goal = [me.cells[0][0] + me.d[0] * 3, me.cells[0][1] + me.d[1] * 3];
+  const room = (a, b) => { const seen = new Set([at(a, b)]), q = [[a, b]]; for (const [p, r] of q) { for (const [i, j] of Object.values(DIR)) if (!seen.has(at(p + i, r + j)) && free(p + i, r + j)) { seen.add(at(p + i, r + j)); q.push([p + i, r + j]); } if (seen.size > 45) break; } return seen.size; };
+  let best = null, top = -1e9;
+  for (const d of Object.values(DIR)) {
+    if (d[0] === -s.d[0] && d[1] === -s.d[1]) continue;
+    const a = x + d[0], b = y + d[1]; let v = Math.random() + (d === s.d || d[0] === s.d[0] && d[1] === s.d[1] ? .6 : 0);
+    if (!free(a, b)) v -= 1000;
+    else {
+      if (goal) v -= Math.abs(goal[0] - a) + Math.abs(goal[1] - b);
+      if (!careless) { const r = room(a, b); if (r < Math.min(s.cells.length + 4, 45)) v -= 200 - r; for (const o of others) if (Math.abs(o.cells[0][0] - a) + Math.abs(o.cells[0][1] - b) === 1 && o.cells.length >= s.cells.length) v -= 9; }
+    }
+    if (v > top) { top = v; best = d; }
+  }
+  if (best) s.d = best;
+}
+function arenaStep() {
+  steps++; dir = queue.shift() || dir; const me = A.snakes[0]; me.d = DIR[dir];
+  const taken = new Set(A.snakes.flatMap(s => s.out ? [] : s.cells.slice(0, -1).map(([x, y]) => at(x, y))));
+  for (const s of A.snakes) if (!s.me && !s.out) think(s, taken);
+  for (const s of A.snakes) if (!s.out) { const [x, y] = s.cells[0]; s.cells.unshift([x + s.d[0], y + s.d[1]]); if (s.grow > 0) { s.grow--; s.tail = null; } else s.tail = s.cells.pop(); }
+  const live = A.snakes.filter(s => !s.out), body = new Map(); for (const s of live) s.cells.forEach(([x, y], i) => { if (i) { const k = at(x, y); body.set(k, [...body.get(k) || [], s]); } });
+  const lost = [];
+  for (const s of live) {
+    const [x, y] = s.cells[0], hit = (body.get(at(x, y)) || []).find(o => o !== s), clash = live.find(o => o !== s && o.cells[0][0] === x && o.cells[0][1] === y);
+    if (!inside(x, y) || A.rocks.has(at(x, y)) || hit) lost.push([s, hit]);
+    else if (clash && (clash.cells.length > s.cells.length || clash.cells.length === s.cells.length && !s.me)) lost.push([s, clash]);   /* nose to nose: the longer snake wins, and you win ties */
+  }
+  for (const [s, by] of lost) {
+    s.cells.forEach(([x, y], i) => { if (i % 2 && inside(x, y) && !A.rocks.has(at(x, y))) A.food.set(at(x, y), 'mango'); });
+    const near = Math.abs(s.cells[0][0] - me.cells[0][0]) < 10 && Math.abs(s.cells[0][1] - me.cells[0][1]) < 10;
+    if (near || s.me) for (const c of s.cells.slice(0, 14)) burst(c, [SKINS[s.skin][4], SKINS[s.skin][2]], 3);
+    s.out = 22;
+    if (by?.me) { me.score += 10; A.wins++; say(s.cells[0], 'Got ' + s.name + '! +10', true); beep(523, 784, 1047); opt.buzz && native.buzz('treat'); }
+    else if (by) by.score += 10;
+  }
+  for (const s of A.snakes) {
+    if (s.out) { if (!s.me && --s.out <= 0) { s.score = Math.floor(s.score / 2); hatch(s); } continue; }
+    const k = at(...s.cells[0]), kind = A.food.get(k); if (!kind) continue;
+    A.food.delete(k); const n = kind === 'durian' ? 5 : 1; s.score += n; s.grow = Math.max(0, Math.min(50, 5 + Math.floor(s.score / 2)) - s.cells.length);
+    if (s.me) { eaten++; burst(s.cells[0], kind === 'durian' ? ['#a8b02c', '#fff6df'] : ['#ffc93f', '#f08a12'], 8); say(s.cells[0], '+' + n); n === 5 ? beep(523, 784, 1047) : beep(587, 880); if (n === 5) { opt.buzz && native.buzz('treat'); } else { opt.buzz && native.buzz('eat'); } }
+  }
+  if (steps % 4 === 0) feast();
+  score = me.score; A.clock -= stepMs();
+  if (me.out) return arenaEnd(false); if (A.clock <= 0) { A.clock = 0; return arenaEnd(true); }
+  ui();
+}
+const say = ([x, y], s, big = false) => pops.push({x:x + .5, y, s, big, t:0});
+const table = () => [...A.snakes].sort((a, b) => b.score - a.score || (b.me ? 1 : 0) - (a.me ? 1 : 0));
+const NTH = ['1st', '2nd', '3rd', '4th', '5th', '6th'];
+function arenaEnd(timeUp) {
+  state = 'over'; act = act2 = null; const place = table().findIndex(s => s.me), k = 'a' + opt.speed, record = score > (best[k] || 0), was = coins;
+  if (!timeUp) { shake(7); opt.buzz && native.buzz('crash'); }
+  beep(...(timeUp && place < 3 ? [523, 659, 784, 1047] : [330, 247, 165])); ui();
+  pay(Math.floor(score / 4) + (timeUp ? [30, 20, 10][place] || 0 : 0)); if (record) best[k] = score; save();
+  const done = () => { if (state !== 'over' || !arena() || home) return;
+    show(timeUp ? ['You win!', 'Second place!', 'Third place!'][place] || "Time's up" : 'Knocked out', (timeUp ? 'You finished ' + NTH[place] + ' of 6 with ' : 'You were ' + NTH[place] + ' of 6 with ') + score + ' points' + (A.wins ? ' and knocked out ' + A.wins : '') + '.' + (record && score ? ' That is your best yet.' : '') + (coins > was ? ' You earned ' + (coins - was) + ' coins.' : ''), 'Play again', again, null, null, timeUp && place < 3 ? 3 - place : 0); ui(); };
+  if (still.matches) done(); else setTimeout(done, 600);
+}
+function arenaUi() {
+  const list = table(), place = list.findIndex(s => s.me), sec = Math.ceil(A.clock / 1000);
+  $('info').textContent = 'Arena: ' + NTH[place] + ' of 6'; $('best').textContent = Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0');
+  $('track').className = 'track'; $('fill').style.width = A.clock / ROUND * 100 + '%'; $('sub').textContent = shown = SPEEDS[opt.speed][0];
+  $('arank').innerHTML = list.slice(0, 3).concat(place > 2 ? [list[place]] : []).map(s => `<li class="${s.me ? 'you' : ''}"><i style="background:${SKINS[s.skin][3] === 'rainbow' ? '#b071ff' : SKINS[s.skin][3]}"></i><span>${s.name}</span><b>${s.score}</b></li>`).join('');
+}
+function drawWorm(s, t) {
+  const c = s.cells, S = SKINS[s.skin], [ax, ay] = c[1], [bx, by] = c[0], hx = ax + (bx - ax) * t, hy = ay + (by - ay) * t;
+  const tint = v => { if (v !== 'rainbow') return v; const r = g.createLinearGradient(hx - 8, hy - 8, hx + 8, hy + 8); RAIN.concat(RAIN).forEach((q, i) => r.addColorStop(i / 11, q)); return r; };
+  const trace = (w, color, o = 0, dash) => {
+    g.beginPath(); g.moveTo(hx + .5 + o, hy + .5 + o * 2); for (let i = 1; i < c.length; i++) g.lineTo(c[i][0] + .5 + o, c[i][1] + .5 + o * 2);
+    if (s.tail) { const e = c.at(-1); g.lineTo(s.tail[0] + (e[0] - s.tail[0]) * t + .5 + o, s.tail[1] + (e[1] - s.tail[1]) * t + .5 + o * 2); }
+    g.setLineDash(dash || []); g.lineWidth = w; g.strokeStyle = tint(color); g.lineCap = dash ? 'butt' : 'round'; g.lineJoin = 'round'; g.stroke(); g.setLineDash([]);
+  };
+  if (opt.pixel) { c.forEach(([x, y], i) => { g.fillStyle = g.strokeStyle = '#23291c'; g.lineWidth = .14; if (s.me) g.fillRect(x + .06, y + .06, .88, .88); else g.strokeRect(x + .14, y + .14, .72, .72); if (!i) { g.fillStyle = s.me ? '#cdd3b4' : '#23291c'; g.fillRect(x + .34, y + .34, .32, .32); } }); }
+  else {
+    trace(.76, '#0a322933', .07); trace(.82, S[2]); trace(.66, S[3]); if (S[5]) trace(.66, S[5], 0, [.32, .68]); trace(.18, S[4]);
+    g.save(); g.translate(hx + .5, hy + .5); g.rotate(Math.atan2(by - ay, bx - ax)); oval(.06, 0, .56, .5, S[2]); oval(.06, 0, .48, .42, S[3] === 'rainbow' ? '#ff7a5c' : S[3]);
+    for (const q of [-1, 1]) { dot(.16, q * .27, .18, '#fff'); dot(.22, q * .27, .09, '#2a0d08'); } g.restore();
+  }
+  g.save(); g.translate(hx + .5, hy - .55); g.scale(.05, .05); g.font = '800 14px "Baloo 2",sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 4; g.lineJoin = 'round';
+  g.strokeStyle = opt.pixel ? '#cdd3b4' : '#0a3229'; g.fillStyle = opt.pixel ? '#23291c' : s.me ? '#ffc23d' : '#fff6df'; g.strokeText(s.name, 0, 0); g.fillText(s.name, 0, 0); g.restore();
+}
+function arenaDraw(t) {
+  const me = A.snakes[0], u = cv.width / VIEW, half = VIEW / 2, hold = v => Math.min(Math.max(v, half - 2), AW - half + 2);
+  if (!me.out) { const [a, b] = me.cells; A.cam = [hold(b[0] + (a[0] - b[0]) * t + .5), hold(b[1] + (a[1] - b[1]) * t + .5)]; }
+  const [cx, cy] = A.cam, x0 = Math.max(0, Math.floor(cx - half)), y0 = Math.max(0, Math.floor(cy - half)), x1 = Math.min(AW - 1, Math.ceil(cx + half)), y1 = Math.min(AW - 1, Math.ceil(cy + half)), seen = (x, y, m = 1) => x > x0 - m - 1 && x < x1 + m + 1 && y > y0 - m - 1 && y < y1 + m + 1;
+  g.setTransform(u, 0, 0, u, (half - cx) * u, (half - cy) * u); const [, , a, b, tuft, petal] = GARDENS[opt.garden];
+  g.fillStyle = opt.pixel ? '#5d654c' : '#8a3a1d'; g.fillRect(cx - half - 1, cy - half - 1, VIEW + 2, VIEW + 2);
+  g.fillStyle = opt.pixel ? '#23291c' : '#e67a4c'; g.fillRect(-.35, -.35, AW + .7, AW + .7); g.fillStyle = opt.pixel ? '#cdd3b4' : a; g.fillRect(0, 0, AW, AW);
+  if (!opt.pixel) {
+    g.fillStyle = b; for (let y = y0; y <= y1; y++) for (let x = x0 + ((x0 + y) % 2); x <= x1; x += 2) g.fillRect(x, y, 1, 1);
+    for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { const h = (x * 31 + y * 57 + x * y * 7) % 29; if (h === 3) { g.strokeStyle = tuft; g.lineWidth = .07; g.lineCap = 'round'; g.beginPath(); for (const p of [.35, .52, .68]) { g.moveTo(x + .5, y + .7); g.lineTo(x + p, y + .38); } g.stroke(); } else if (h === 11) { for (let i = 0; i < 5; i++) dot(x + .5 + Math.cos(i * 1.257) * .13, y + .5 + Math.sin(i * 1.257) * .13, .09, petal); dot(x + .5, y + .5, .07, '#ffc23d'); } }
+  }
+  for (const k of A.rocks) { const X = k % AW, Y = Math.floor(k / AW); if (!seen(X, Y)) continue; if (opt.pixel) { g.fillStyle = '#5d654c'; for (const [p, q] of [[.04, .04], [.54, .04], [.04, .54], [.54, .54]]) g.fillRect(X + p, Y + q, .42, .42); } else { g.fillStyle = '#5c5a66'; g.beginPath(); g.roundRect(X + .02, Y + .04, .96, .92, .3); g.fill(); g.fillStyle = '#918e9c'; g.beginPath(); g.roundRect(X + .06, Y + .06, .86, .7, .26); g.fill(); oval(X + .36, Y + .26, .2, .09, '#c9c6d2', -.2); } }
+  for (const [k, kind] of A.food) { const p = [k % AW, Math.floor(k / AW)]; if (!seen(...p)) continue; if (opt.pixel) { g.fillStyle = '#23291c'; for (const [i, j] of kind === 'durian' ? [[0,0],[1,0],[2,0],[0,1],[2,1],[0,2],[1,2],[2,2]] : [[1,0],[0,1],[2,1],[1,2]]) g.fillRect(p[0] + i / 3, p[1] + j / 3, .33, .33); } else if (kind === 'durian') fruit('durian', ...p); else mango(p, .85); }
+  for (const s of [...A.snakes].reverse()) if (!s.out && s.cells.length > 1 && s.cells.some(([x, y]) => seen(x, y, 2))) drawWorm(s, t);
+  /* small map in the corner */
+  const m = 4.4, mx = cx + half - m - .35, my = cy + half - m - .35, z = m / AW; g.globalAlpha = .72; g.fillStyle = opt.pixel ? '#cdd3b4' : '#0a3229'; g.beginPath(); g.roundRect(mx, my, m, m, .3); g.fill(); g.globalAlpha = 1;
+  if (opt.pixel) { g.strokeStyle = '#23291c'; g.lineWidth = .08; g.stroke(); }
+  for (const s of A.snakes) if (!s.out && s.cells.length) dot(mx + (s.cells[0][0] + .5) * z, my + (s.cells[0][1] + .5) * z, s.me ? .27 : .18, opt.pixel ? '#23291c' : s.me ? '#ffc23d' : '#ff6464');
+}
+
 /* controls */
 $('go').onclick = () => act?.(); $('alt').onclick = () => act2?.();
 $('pause').onclick = pause;
 const change = f => () => { f(); paper = null; save(); pause(); ui(); };
 $('diff').onclick = e => { const b = e.target.closest('[data-s]'); if (!b) return; opt.speed = +b.dataset.s; save(); welcome(); $('diff').querySelector('[aria-pressed=true]').focus(); };
-$('walls').onclick = () => { opt.walls = !opt.walls; save(); if (!home && !L()) fresh(); else ui(); };
+$('walls').onclick = () => { opt.walls = !opt.walls; save(); if (!home && opt.mode === 'endless') fresh(); else ui(); };
+$('steer').onclick = change(() => opt.stick = !opt.stick);
 $('look').onclick = change(() => opt.pixel = !opt.pixel);
-$('buzz').onclick = change(() => { opt.buzz = !opt.buzz; if (opt.buzz) native.buzz('MEDIUM'); });
+$('buzz').onclick = change(() => { opt.buzz = !opt.buzz; if (opt.buzz) native.buzz('treat'); });
 $('sound').onclick = change(() => { opt.sound = !opt.sound; beep(523, 659, 784); });
 document.querySelectorAll('.pad button').forEach(b => {
   b.onpointerdown = e => { e.preventDefault(); turn(b.dataset.d); };
@@ -846,17 +1091,26 @@ addEventListener('keydown', e => {
   if (KEYS[e.code]) { e.preventDefault(); if (!e.repeat) turn(KEYS[e.code]); }
   else if ((e.code === 'Space' || e.code === 'Enter') && e.target.tagName !== 'BUTTON') { e.preventDefault(); if (!e.repeat) state === 'run' ? pause() : act?.(); }
 });
-let from = null;
-cv.parentElement.onpointerdown = e => { if (!e.target.closest('button')) from = [e.clientX, e.clientY]; };
-addEventListener('pointermove', e => {
-  if (!from) return;
-  const x = e.clientX - from[0], y = e.clientY - from[1];
-  if (Math.max(Math.abs(x), Math.abs(y)) < 22) return;
-  from = [e.clientX, e.clientY];
-  turn(Math.abs(x) > Math.abs(y) ? (x > 0 ? 'right' : 'left') : (y > 0 ? 'down' : 'up'));
+/* thumb steering: touch anywhere on the game screen and slide. Every short slide is a turn, so the thumb never has to lift. */
+const SLIDE = 12;
+let from = null, finger = null;
+const lean = d => { const [x, y] = d ? DIR[d] : [0, 0]; $('knob').style.transform = `translate(${x * 52}%,${y * 52}%)`; };
+const steer = (x, y) => { const d = Math.abs(x) > Math.abs(y) ? (x > 0 ? 'right' : 'left') : (y > 0 ? 'down' : 'up'); lean(d); turn(d); };
+$('game').addEventListener('pointerdown', e => {
+  if (finger !== null || e.target.closest('button')) return;
+  finger = e.pointerId; from = [e.clientX, e.clientY];
+  if (e.target.closest('#stick')) {   /* pressing one side of the joystick turns at once */
+    e.preventDefault(); const q = $('stick').getBoundingClientRect(), x = e.clientX - q.x - q.width / 2, y = e.clientY - q.y - q.height / 2;
+    if (Math.hypot(x, y) > q.width * .24) steer(x, y);
+  }
 });
-addEventListener('pointerup', () => from = null);
-addEventListener('pointercancel', () => from = null);
+addEventListener('pointermove', e => {
+  if (e.pointerId !== finger) return;
+  const x = e.clientX - from[0], y = e.clientY - from[1];
+  if (Math.max(Math.abs(x), Math.abs(y)) < SLIDE) return;
+  from = [e.clientX, e.clientY]; steer(x, y);
+});
+for (const n of ['pointerup', 'pointercancel']) addEventListener(n, e => { if (e.pointerId === finger) { finger = from = null; lean(); } });
 document.addEventListener('visibilitychange', () => { if (document.hidden) { pause(); ac?.suspend?.(); } });
 addEventListener('blur', pause);
 
@@ -871,6 +1125,7 @@ function start(d) {
   ui(); size.observe(cv); requestAnimationFrame(frame);
 }
 start();
+native.join().then(ok => { if (ok) native.rank('stars', allStars()); });
 }
 </script>
 </body>

@@ -9,8 +9,24 @@ const native = (() => {
       }).catch(() => {});
     }
   } catch {}
+  /* Apple's Game Center: world and friends rankings. These ids must match App Store Connect exactly. */
+  const gc = plugins.GameCenter, BOARDS = {0: 'com.snakegrove.endless.easy', 1: 'com.snakegrove.endless.medium', 2: 'com.snakegrove.endless.hard', stars: 'com.snakegrove.stars'};
   return {
+    ranked: !!gc,
+    /* resolves to true once the player is signed in */
+    join() { return gc ? gc.signIn({}).then(r => !!r?.signedIn).catch(() => false) : Promise.resolve(false); },
+    rank(board, score) { if (gc && score > 0) gc.submit({id: BOARDS[board], score}).catch(() => {}); },
+    /* resolves to false when the player is not signed in */
+    ranking(board) { return gc ? gc.show({id: BOARDS[board]}).then(() => true).catch(() => false) : Promise.resolve(false); },
     keep(value) { plugins.Preferences?.set({key: KEY, value}).catch(() => {}); },
-    buzz(style) { plugins.Haptics?.impact({style}).catch(() => {}); },
+    /* eat: one firm tap. combo: two. treat: Apple's "success" pattern. crash: Apple's "error" pattern. */
+    buzz(kind) {
+      const h = plugins.Haptics;
+      if (!h) { navigator.vibrate?.({eat: 35, combo: [35, 45, 45], treat: [30, 40, 70], crash: 180}[kind]); return; }
+      const tap = () => h.impact({style: 'HEAVY'}).catch(() => {});
+      if (kind === 'treat') h.notification({type: 'SUCCESS'}).catch(() => {});
+      else if (kind === 'crash') h.notification({type: 'ERROR'}).catch(() => {});
+      else { tap(); if (kind === 'combo') setTimeout(tap, 90); }
+    },
   };
 })();

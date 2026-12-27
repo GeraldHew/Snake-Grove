@@ -40,6 +40,18 @@ You need a paid Apple Developer Program membership. A free Apple account cannot 
 
 If a build fails, open the red step in Codemagic and copy its last 30 lines or so. Check that no keys are in the text before sharing it.
 
+## Game Center rankings
+The code is in `ios/App/App/CapacitorView.swift`, and the ranking ids are in `www/native.js`. In App Store Connect, under **Game Center**, create four classic leaderboards with exactly these ids:
+
+| Reference name | Leaderboard ID |
+|---|---|
+| Endless Easy | `com.snakegrove.endless.easy` |
+| Endless Medium | `com.snakegrove.endless.medium` |
+| Endless Hard | `com.snakegrove.endless.hard` |
+| Total Stars | `com.snakegrove.stars` |
+
+All four: integer score, best score, high to low. The App ID on developer.apple.com needs **Game Center** ticked.
+
 ## Before you submit to the App Store
 - Put your support email in `PRIVACY.md`, and publish that text at a public web address. Apple asks for the link.
 - Screenshots are in `store/screenshots`. The icon is already in the app.
