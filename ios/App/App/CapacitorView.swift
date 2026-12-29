@@ -18,7 +18,7 @@ class GameViewController: CAPBridgeViewController {
     }
 }
 
-/// Lets the game sign in to Game Center, send scores and open Apple's ranking screen.
+/// Lets the game sign in to Game Center, send scores, read the world top 10 and open Apple's ranking screen.
 @objc(GameCenterPlugin)
 public class GameCenterPlugin: CAPPlugin, CAPBridgedPlugin {
     public let identifier = "GameCenterPlugin"
@@ -26,6 +26,7 @@ public class GameCenterPlugin: CAPPlugin, CAPBridgedPlugin {
     public let pluginMethods: [CAPPluginMethod] = [
         CAPPluginMethod(name: "signIn", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "submit", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "top", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "show", returnType: CAPPluginReturnPromise)
     ]
     private var started = false
@@ -67,6 +68,47 @@ public class GameCenterPlugin: CAPPlugin, CAPBridgedPlugin {
                     call.reject(error.localizedDescription)
                 } else {
                     call.resolve()
+                }
+            }
+        }
+    }
+
+    /// The ten best scores in the world, plus this player's own place.
+    @objc public func top(_ call: CAPPluginCall) {
+        guard let id = call.getString("id") else {
+            call.reject("A ranking id is needed.")
+            return
+        }
+        DispatchQueue.main.async {
+            guard GKLocalPlayer.local.isAuthenticated else {
+                call.reject("Not signed in to Game Center.", "SIGNIN")
+                return
+            }
+            GKLeaderboard.loadLeaderboards(IDs: [id]) { boards, error in
+                guard let board = boards?.first else {
+                    call.reject(error?.localizedDescription ?? "This ranking was not found.")
+                    return
+                }
+                board.loadEntries(for: .global, timeScope: .allTime, range: NSRange(location: 1, length: 10)) { mine, entries, _, error in
+                    if let error = error {
+                        call.reject(error.localizedDescription)
+                        return
+                    }
+                    let me = GKLocalPlayer.local.gamePlayerID
+                    func row(_ entry: GKLeaderboard.Entry) -> [String: Any] {
+                        let isMe = entry.player.gamePlayerID == me
+                        return [
+                            "rank": entry.rank,
+                            "name": isMe ? GKLocalPlayer.local.alias : entry.player.displayName,
+                            "score": entry.score,
+                            "me": isMe
+                        ]
+                    }
+                    var result: [String: Any] = ["entries": (entries ?? []).map(row)]
+                    if let mine = mine {
+                        result["mine"] = row(mine)
+                    }
+                    call.resolve(result)
                 }
             }
         }

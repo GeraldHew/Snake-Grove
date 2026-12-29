@@ -123,6 +123,8 @@ dialog h3{margin:18px 0 8px;font-size:19px}
 .x{width:46px;height:46px;border-radius:15px;background:var(--deep);display:grid;place-items:center;flex:none}
 dialog[open]{animation:in .18s ease-out}
 .set{display:grid;gap:8px}.set button{display:grid;grid-template-columns:minmax(0,1fr) 58px;align-items:center;gap:12px;width:100%;text-align:left;background:var(--deep);border-radius:17px;padding:11px 14px;font-weight:700;font-size:18px;line-height:1.2}
+.pickone{background:var(--deep);border-radius:17px;padding:11px 14px 13px;font-size:18px;line-height:1.2}.pickone .seg{background:#14533f;margin-top:7px}.seg.two{grid-template-columns:1fr 1fr}#feelbox#feelbox{margin-top:12px;text-align:left;color:var(--ink)}
+.set .seg button{display:block;width:auto;text-align:center;background:none;border-radius:13px;padding:4px;font-size:16px}.set .seg [aria-pressed=true]{background:#fff6df;color:#43200a}
 .set small{display:block;font-size:14px;font-weight:500;color:var(--soft)}
 .set i{height:34px;border-radius:99px;background:#2c6a56;padding:4px;transition:background .15s}.set i::after{content:"";display:block;width:26px;height:26px;border-radius:50%;background:#fff6df;transition:transform .15s}
 .set [aria-checked=true] i{background:var(--mango)}.set [aria-checked=true] i::after{transform:translateX(24px)}
@@ -144,7 +146,7 @@ dialog[open]{animation:in .18s ease-out}
 .item .own{background:#fff6df}
 </style>
 <dialog id="dl" aria-labelledby="dlh"><div class="top"><h2 id="dlh">Levels</h2><button class="x" aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
-<div class="seg" id="worlds" role="group" aria-label="World"></div><p id="about"></p><div id="diff2">On <b id="now"></b>: <span id="got"></span></div><div class="lv" id="lv"></div><h3>Combos</h3><div>After a mango, a ring shows how long you have to eat the next one. Keep it going for up to 5 times the points.</div><h3>Rival snakes</h3><div>They roam on Hard, and in the Wild world on Medium. They are slower than you, but touching one ends the run.</div><h3>Roads</h3><div>Sandy roads run through the wall. Take one and you come out on the opposite side. They open at random spots, blink, then move.</div><h3>Power-ups</h3><div class="pw" id="pw"></div></dialog>
+<div class="seg" id="worlds" role="group" aria-label="World"></div><p id="about"></p><div id="diff2">On <b id="now"></b>: <span id="got"></span>. Each difficulty unlocks its own levels.</div><div class="lv" id="lv"></div><h3>Combos</h3><div>After a mango, a ring shows how long you have to eat the next one. Keep it going for up to 5 times the points.</div><h3>Rival snakes</h3><div>They roam on Hard, and in the Wild world on Medium. They are slower than you, but touching one ends the run.</div><h3>Roads</h3><div>Sandy roads run through the wall. Take one and you come out on the opposite side. They open at random spots, blink, then move.</div><h3>Power-ups</h3><div class="pw" id="pw"></div></dialog>
 <style>
 #rows{list-style:none;margin:12px 0;padding:0;display:grid;gap:5px}
 #rows li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:8px;align-items:center;background:var(--deep);border-radius:12px;padding:7px 14px;font-weight:700;font-size:18px;overflow-wrap:anywhere}
@@ -156,17 +158,17 @@ dialog[open]{animation:in .18s ease-out}
 #who{font:inherit;font-size:18px;min-height:46px;width:100%;border:0;border-radius:12px;padding:4px 14px;background:#fff6df;color:#33100a}
 #who:focus-visible{outline:3px solid var(--mango);outline-offset:2px}
 #form button{background:var(--mango);color:#43200a;border-radius:12px;font-weight:800;padding:4px 22px}
-#join{margin:4px 0 10px}#world{border-radius:16px;margin:4px 0 10px}#wrank{margin:0 0 8px;background:var(--mango);color:#43200a}#wmsg{margin:8px 0 0}#wmsg:empty{display:none}#clear{display:block;margin:6px auto 0}#clear[hidden]{display:none}
+#tabs{display:grid;gap:8px}#diff3 .seg+div{display:none}#rows .gap{margin-top:10px}#rows .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#join{margin:4px 0 10px}#world{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}#wmsg{margin:10px 0 0}#wmsg:empty{display:none}#none{white-space:pre-line}#note{margin:0;color:var(--soft)}#clear{display:block;margin:6px auto 0}#clear[hidden]{display:none}
 </style>
 <dialog id="dr" aria-labelledby="drh"><div class="top"><h2 id="drh">Top 10</h2><button class="x" aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
 <form id="form" hidden><b id="mine"></b><label for="who">Your name</label><div><input id="who" maxlength="12" autocomplete="off"><button>Save</button></div></form>
-<div id="diff3"></div><ol id="rows"></ol><p id="none">No scores here yet. Be the first.</p>
-<div id="world" hidden><button class="wide" id="wrank">World ranking</button><button class="mid" id="srank" style="width:100%">Star ranking</button><p id="wmsg" role="status"></p></div>
-<button class="wide" id="join">Play for the top 10</button><div>Endless mode with walls on. This list stays on this iPhone.</div><button class="mid" id="clear"></button></dialog>
+<div id="tabs"><div class="seg two" id="which" role="group" aria-label="Game"><button data-m="endless">Endless</button><button data-m="arena">Arena</button></div><div id="diff3"></div><div class="seg two" id="where" role="group" aria-label="Whose scores"><button data-w="1">World</button><button data-w="0">This iPhone</button></div></div>
+<p id="wmsg" role="status"></p><ol id="rows"></ol><p id="none"></p>
+<button class="wide" id="join">Play for the top 10</button><div id="world" hidden><button class="mid" id="wrank">Full ranking</button><button class="mid" id="srank">Star ranking</button></div><p id="note"></p><button class="mid" id="clear"></button></dialog>
 <dialog id="dt" aria-labelledby="dth"><div class="top"><h2 id="dth">Settings</h2><button class="x" aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div><div class="set">
-<button role="switch" id="sound"><span>Sound</span><i></i></button><button role="switch" id="buzz"><span>Vibration<small>Turn it off and on to feel a test buzz</small></span><i></i></button><button role="switch" id="steer"><span>Joystick<small>Slide your thumb anywhere to steer. Off shows arrow buttons.</small></span><i></i></button><button role="switch" id="look"><span>Pixel look<small>Dark blocks on a pale screen, like the old phones</small></span><i></i></button><button role="switch" id="walls"><span>Walls in endless mode<small>Needed for the top 10. Changing this restarts an endless game.</small></span><i></i></button><small style="text-align:center;margin-top:4px">Game version 1.7</small></div></dialog>
+<button role="switch" id="sound"><span>Sound</span><i></i></button><button role="switch" id="buzz"><span>Vibration<small>Turn it off and on to feel a test buzz</small></span><i></i></button><div class="pickone"><b>Controls</b><div class="seg two" id="steer" role="group" aria-label="Controls"><button data-v="1">Joystick</button><button data-v="0">Arrows</button></div><div id="feelbox"><b>Joystick sensitivity</b><div class="seg" id="feel" role="group" aria-label="Joystick sensitivity"><button data-v="0">Low</button><button data-v="1">Medium</button><button data-v="2">High</button></div></div></div><button role="switch" id="look"><span>Pixel look<small>Dark blocks on a pale screen, like the old phones</small></span><i></i></button><button role="switch" id="walls"><span>Walls in endless mode<small>Needed for the top 10. Changing this restarts an endless game.</small></span><i></i></button><small style="text-align:center;margin-top:4px">Game version 1.9.1</small></div></dialog>
 <dialog id="ds" aria-labelledby="dsh"><div class="top"><h2 id="dsh">Shop</h2><b><span class="coin"></span><span class="coins"></span></b><button class="x" aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
-<div>Earn coins from mangoes, stars and finished levels.</div><h3>Snakes</h3><div class="items" id="skins"></div><h3>Gardens</h3><div class="items" id="gardens"></div></dialog>
+<div>Earn coins from mangoes, stars and finished levels.</div><h3>Snakes</h3><div class="items" id="skins"></div><h3>Hats</h3><div class="items" id="hats"></div><h3>Trails</h3><div class="items" id="trails"></div><h3>Gardens</h3><div class="items" id="gardens"></div></dialog>
 <script src="native.js"></script>
 <script>
 {
@@ -303,34 +305,53 @@ const FRUITS = {
   dragon:['Dragon fruit', '#c2187a', 'Rocks, ponds, gates and beetles vanish for 10 seconds.', 45],
 };
 const COMBO = 15, HOT = 45;   // steps allowed between mangoes, and steps a chilli lasts
-/* id: name, price, rim, body, stripe, band colour */
+/* id: name, price, rim, body, stripe, band colour, marks along the back */
 const SKINS = {
   coral:['Coral',0,'#c43d22','#ff6b4a','#ffb08f'], tiger:['Tiger',60,'#a85a08','#ffa62b','#ffd58a','#4a2205'],
   berry:['Berry',100,'#7d1f63','#d94fa8','#ffc0e6'], mint:['Mint',150,'#0d6f6a','#2fc4b2','#d5fff5','#eafffb'],
   rainbow:['Rainbow',250,'#3b2a66','rainbow','#ffffff90'], gold:['Golden',400,'#94660a','#f7c62f','#fff2b0','#d9960f'],
+  melon:['Watermelon',300,'#1b5a2a','#4fbf5b','#ff6474','#2c8a41','seeds'], dragon:['Dragon',600,'#5e0f1a','#d92f2f','#ff8a3c','#b01c28','scales'],
+  galaxy:['Galaxy',1000,'#c3b2ff','galaxy','#ffffff00',,'stars'],
 };
-/* id: name, price, tile a, tile b, grass, petals */
+/* id: name, price, tile a, tile b, grass, petals, what grows there */
 const GARDENS = {
   meadow:['Meadow',0,'#a5d267','#b3dc76','#7fb14a','#f4fbe0'], beach:['Beach',120,'#efd394','#f6dfa8','#cfa95c','#ffffff'],
   snow:['Snow',200,'#d3e6ef','#e4f1f6','#9dbfce','#ffffff'], night:['Moonlight',300,'#285a78','#2e6585','#4d93a8','#dff3ff'],
+  candy:['Candy',350,'#ffd3e2','#ffe3ec','#f29dbd','#7fd6c8','sweets'], lantern:['Lantern Night',500,'#53354a','#5e3f55','#8a6a7c','#ffb84a','lanterns'],
 };
-const RAIN = ['#ff5b5b','#ffb02e','#ffe45c','#4fd07a','#4aa8ff','#b071ff'];
+/* id: name, price, shapes. A hat is 40 units wide, its bottom edge sits at 0,0 and up is negative. */
+const ball = (x, y, r) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`;
+const HATS = {
+  none:['No hat',0,[]],
+  straw:['Straw hat',80,[['M-24-1a24 6.500 0 1 0 48 0a24 6.500 0 1 0-48 0Z','#dba33c'],['M-13-2C-13-21 13-21 13-2Q0 4-13-2Z','#f4cd6b'],['M-13.200-3Q0 3 13.200-3L12.600-8.500Q0-3-12.600-8.500Z','#d63a3a']]],
+  party:['Party hat',120,[['M-13 1L0-28L13 1Q0 6-13 1Z','#3f9dff'],['M-9.400-7L-6.300-14L8.500-9L11.700-2Z','#ffe45c'],['M-3.900-19.300L-1.800-24L1.800-24L6.200-14.200Z','#ffe45c'],[ball(0, -28, 4.5),'#ff5b8a']]],
+  flowers:['Flower crown',180,[['M-19-3Q0 8 19-3L18-9Q0 1-18-9Z','#3fae6c'],...[[-15,-8,'#ff7fb0'],[-5.500,-4.500,'#fff6df'],[5.500,-4.500,'#ff9d3c'],[15,-8,'#b58aff']].flatMap(([x, y, c]) => [[[0, 1, 2, 3, 4].map(i => ball(+(x + Math.cos(i * 1.257 - 1.57) * 3.6).toFixed(1), +(y + Math.sin(i * 1.257 - 1.57) * 3.6).toFixed(1), 2.9)).join(''),c],[ball(x, y, 2.3),c === '#fff6df' ? '#ffb02e' : '#fff3b8']])]],
+  pirate:['Pirate hat',300,[['M-24 1C-24-12-13-16-6-22Q0-26 6-22C13-16 24-12 24 1Q0-8-24 1Z','#2b2b3a'],['M-24 1Q0-8 24 1L23.300-3.500Q0-12-23.300-3.500Z','#ffc93f'],[ball(0, -15, 4.2) + 'M-2.500-12H2.500V-8.800H-2.500Z','#fff6df'],[ball(-1.6, -15, 1.1) + ball(1.6, -15, 1.1),'#2b2b3a']]],
+  wizard:['Wizard hat',450,[['M-23 0a23 6 0 1 0 46 0a23 6 0 1 0-46 0Z','#43309a'],['M-13 0C-9-13-5-25 10-33C6-23 10-10 13 0Q0 5-13 0Z','#6a4fd6'],['M-13 0Q0 5 13 0L11.600-5Q0-.5-11.400-5Z','#ffc93f'],[ball(-1, -13, 2) + ball(4, -21, 1.6) + ball(5.5, -10, 1.4),'#ffe98a']]],
+  crown:['Crown',600,[['M-16 2L-20-17L-9-8L0-23L9-8L20-17L16 2Q0 7-16 2Z','#ffc93f'],['M-16 2Q0 7 16 2L15-3Q0 2-15-3Z','#e0930f'],[ball(-20, -18, 2.6) + ball(0, -24, 2.8) + ball(20, -18, 2.6),'#fff0a8'],[ball(0, -8, 3),'#e0315f'],[ball(-9.5, -4.5, 2) + ball(9.5, -4.5, 2),'#3f9dff']]],
+};
+/* id: name, price, colours */
+const TRAILS = {none:['No trail',0,[]], petals:['Petals',200,['#ff8fb8','#ffc1d8','#fff0f5']], sparkles:['Sparkles',350,['#ffd23f','#fff6c9','#ff9d3c']], bubbles:['Bubbles',500,['#4fb8ea','#8fdcf7','#b7a4f5']]};
+const RAIN = ['#ff5b5b','#ffb02e','#ffe45c','#4fd07a','#4aa8ff','#b071ff'], SPACE = ['#2a1a6e','#4b2bb0','#a13cc4','#4b2bb0','#23348f','#1d1650'];
+/* bodies with changing colours: [the colours, one plain colour for the head and small pictures] */
+const BLEND = {rainbow:[RAIN, '#ff7a5c'], galaxy:[SPACE, '#4b2bb0']}, plain = c => BLEND[c]?.[1] || c;
 const STAR = on => `<svg class="${on ? 'on' : ''}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5L7 14.3l-5.3-5 7.2-.9z"/></svg>`;
 const stars3 = n => [1,2,3].map(i => STAR(i <= n)).join('');
 const still = matchMedia('(prefers-reduced-motion:reduce)');
 
-let opt = {stick:matchMedia('(pointer:coarse)').matches, speed:0, walls:true, pixel:false, sound:true, buzz:true, mode:'levels', lvl:0, skin:'coral', garden:'meadow'}, best = {}, coins = 0, owned = [], stars = [[], [], []], part = 0, pick = 0, ranks = null, due = null, mine = null, who = '';   // stars[difficulty][level]
+let opt = {stick:matchMedia('(pointer:coarse)').matches, feel:1, speed:0, walls:true, pixel:false, sound:true, buzz:true, mode:'levels', lvl:0, skin:'coral', garden:'meadow', hat:'none', trail:'none'}, best = {}, coins = 0, owned = [], stars = [[], [], []], part = 0, pick = 0, ranks = null, due = null, mine = null, who = '';   // stars[difficulty][level]
 try {
   const s = JSON.parse(localStorage.getItem('snake-grove') || '{}');
   opt = {...opt, ...s.opt}; best = s.best || {}; coins = s.coins | 0; owned = s.owned || []; ranks = s.ranks2; who = s.who || ''; stars = s.stars3 || [[], s.stars || [], []];   // stars from before difficulties count as Medium
 } catch {}
-if (!SPEEDS[opt.speed]) opt.speed = 0; if (!LEVELS[opt.lvl]) opt.lvl = 0; if (!SKINS[opt.skin]) opt.skin = 'coral'; if (!GARDENS[opt.garden]) opt.garden = 'meadow';
+if (!SPEEDS[opt.speed]) opt.speed = 0; if (!LEVELS[opt.lvl]) opt.lvl = 0; if (!SKINS[opt.skin]) opt.skin = 'coral'; if (!GARDENS[opt.garden]) opt.garden = 'meadow'; if (!HATS[opt.hat]) opt.hat = 'none'; if (!TRAILS[opt.trail]) opt.trail = 'none';
 ranks ||= [[], [], []];
 const save = () => { const all = JSON.stringify({opt, best, coins, owned, stars3:stars, ranks2:ranks, who}); try { localStorage.setItem('snake-grove', all); } catch {} native.keep(all); };
 const key = () => opt.speed + (opt.walls ? 'w' : 'o');
 const allStars = () => stars.flat().reduce((n, v) => n + (v || 0), 0);
 const pay = n => { part += n * SPEEDS[opt.speed][3]; coins += Math.floor(part); part %= 1; };
-const cleared = i => stars.some(d => d[i]);
+/* each difficulty unlocks its own levels: finish one to open the next */
+const unlocked = (d, i) => !i || !!stars[d][i - 1] || !!stars[d][i];
 const L = () => opt.mode === 'levels' ? LEVELS[opt.lvl] : null;
 const walled = () => L() ? !L().open : opt.walls;
 
@@ -444,7 +465,7 @@ function reset() {
   if (arena()) return arenaReset();
   due = null;
   snake = [[7,8],[6,8],[5,8],[4,8]]; dir = 'right'; queue = []; tailWas = null; held = false; grace = 0; shield = opt.speed === 0;
-  pow = {slow:0, magnet:0, double:0, hot:0, clear:0}; treat = null; combo = left = 0; bits = []; pops = []; bonus = item = fly = null; eaten = score = steps = 0; food = [12, 8]; acc = 0; state = 'ready';
+  pow = {slow:0, magnet:0, double:0, hot:0, clear:0}; treat = null; combo = left = 0; bits = []; pops = []; trail = []; bonus = item = fly = null; eaten = score = steps = 0; food = [12, 8]; acc = 0; state = 'ready';
   lay(); layRoads(); rivals = []; for (let i = wanted(); i--;) addRival();
 }
 let act = null, act2 = null, home = false;   // home: the opening screen, the one place to choose a difficulty
@@ -454,22 +475,26 @@ function show(title, msg, btn, go, alt, go2, won) {
   $('stars').hidden = !won; $('stars').innerHTML = won ? stars3(won) : ''; $('toHome').hidden = !!due; $('over').hidden = false;
 }
 function picker(id, now) { $(id).innerHTML = '<div class="seg" role="group" aria-label="Difficulty">' + SPEEDS.map((d, i) => `<button data-s="${i}" aria-pressed="${i === now}">${d[0]}</button>`).join('') + '</div><div>' + SPEEDS[now][5] + '</div>'; }
-const upNext = () => stars[opt.speed][opt.lvl] && opt.lvl + 1 < LEVELS.length ? opt.lvl + 1 : opt.lvl;
+/* the level Play starts: the last one played, or, if that is still locked on this difficulty, the first unfinished one */
+const upNext = () => !unlocked(opt.speed, opt.lvl) ? Math.max(0, LEVELS.findIndex((_, i) => !stars[opt.speed][i])) : stars[opt.speed][opt.lvl] && opt.lvl + 1 < LEVELS.length ? opt.lvl + 1 : opt.lvl;
 function welcome() {
   reset(); home = true; document.body.dataset.view = 'home'; act = () => goLevel(upNext()); picker('diff', opt.speed); hero(); ui();
   const n = upNext(); $('next').textContent = 'Level ' + (n + 1) + ': ' + LEVELS[n].n;
 }
+const MARK = {seeds:'#2a1410', scales:'#ffc93f', stars:'#fff6c9'};
+/* a dark line round every shape keeps a hat clear on any garden */
+const hatArt = id => { const h = HATS[id][2]; return (h.length ? `<path d="${h.map(q => q[0]).join('')}" fill="none" stroke="#2a1410" stroke-width="3.500" stroke-linejoin="round"/>` : '') + h.map(([d, c]) => `<path d="${d}" fill="${c}"/>`).join(''); };
 /* the home picture wears the snake the player has chosen */
 function hero() {
-  const k = SKINS[opt.skin], c = k[3] === 'rainbow' ? 'url(#hr)' : k[3], h = k[3] === 'rainbow' ? '#ff7a5c' : k[3];
+  const k = SKINS[opt.skin], c = BLEND[k[3]] ? 'url(#hr)' : k[3], h = plain(k[3]);
   const whole = 'M30 206C110 232 304 238 330 168C356 98 262 62 150 92C104 104 82 92 80 66';
-  const coil = d => [[k[2], 46], [c, 36], ...(k[5] ? [[k[5], 36, 'stroke-dasharray="11 21"']] : []), [k[4], 9]].map(([q, w, x = 'stroke-linecap="round"']) => `<path d="${d}" fill="none" stroke="${q}" stroke-width="${w}" ${x}/>`).join('');
-  $('hero').innerHTML = `<defs><linearGradient id="hr" gradientUnits="userSpaceOnUse" x1="30" x2="350">${RAIN.map((q, i) => `<stop offset="${i / 5}" stop-color="${q}"/>`).join('')}</linearGradient><linearGradient id="hm" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffd44f"/><stop offset=".6" stop-color="#ffb02e"/><stop offset="1" stop-color="#f0701c"/></linearGradient><clipPath id="hc"><path d="M0 150H302V0H400V260H0Z"/></clipPath></defs>
+  const coil = d => [[k[2], 46], [c, 36], ...(k[5] ? [[k[5], 36, 'stroke-dasharray="11 21"']] : []), [k[4], 9], ...(k[6] ? [[MARK[k[6]], k[6] === 'scales' ? 13 : 7, k[6] === 'scales' ? 'stroke-dasharray="7 14"' : `stroke-linecap="round" stroke-dasharray="0 ${k[6] === 'stars' ? 17 : 21}"`]] : [])].map(([q, w, x = 'stroke-linecap="round"']) => `<path d="${d}" fill="none" stroke="${q}" stroke-width="${w}" ${x}/>`).join('');
+  $('hero').innerHTML = `<defs><linearGradient id="hr" gradientUnits="userSpaceOnUse" x1="30" x2="350">${(BLEND[k[3]]?.[0] || RAIN).map((q, i) => `<stop offset="${i / 5}" stop-color="${q}"/>`).join('')}</linearGradient><linearGradient id="hm" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffd44f"/><stop offset=".6" stop-color="#ffb02e"/><stop offset="1" stop-color="#f0701c"/></linearGradient><clipPath id="hc"><path d="M0 150H302V0H400V260H0Z"/></clipPath></defs>
   <circle cx="200" cy="112" r="112" fill="#1b6a50"/><ellipse cx="196" cy="222" rx="180" ry="13" fill="#0a3229"/>${coil(whole)}
   <path d="M246 44C238 22 246 10 254 2" fill="none" stroke="#6b4a1e" stroke-width="8" stroke-linecap="round"/><path d="M252 28C276-8 330 0 352 24C322 44 278 50 252 28Z" fill="#3fae6c"/><path d="M252 28C284 18 316 16 352 24" fill="none" stroke="#1f7a4d" stroke-width="4"/>
   <path d="M112 140C108 76 188 24 256 42C318 60 316 140 262 184C204 226 118 212 112 140Z" fill="url(#hm)"/><path d="M136 124C142 88 178 62 212 58" fill="none" stroke="#fff3b8" stroke-width="13" stroke-linecap="round"/><g clip-path="url(#hc)">${coil(whole)}</g>
-  <path d="M42 60H22L12 52M22 60L12 68" fill="none" stroke="#e0315f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="78" cy="54" rx="40" ry="33" fill="${k[2]}"/><ellipse cx="78" cy="53" rx="35" ry="28" fill="${h}"/>
-  <circle cx="62" cy="38" r="13" fill="#fff"/><circle cx="92" cy="38" r="13" fill="#fff"/><circle cx="59" cy="39" r="6.5" fill="#2a0d08"/><circle cx="89" cy="39" r="6.5" fill="#2a0d08"/><circle cx="57" cy="36" r="2.2" fill="#fff"/><circle cx="87" cy="36" r="2.2" fill="#fff"/><path d="M50 64Q68 77 90 66" fill="none" stroke="#2a0d08" stroke-width="4" stroke-linecap="round"/>`;
+  <path d="M42 60H22L12 52M22 60L12 68" fill="none" stroke="#e0315f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>${k[6] === 'scales' ? `<path d="M50 34L34 4L66 24ZM90 24L122 4L106 34Z" fill="#ffc93f" stroke="${k[2]}" stroke-width="4" stroke-linejoin="round"/>` : ''}<ellipse cx="78" cy="54" rx="40" ry="33" fill="${k[2]}"/><ellipse cx="78" cy="53" rx="35" ry="28" fill="${h}"/>
+  <circle cx="62" cy="38" r="13" fill="#fff"/><circle cx="92" cy="38" r="13" fill="#fff"/><circle cx="59" cy="39" r="6.5" fill="#2a0d08"/><circle cx="89" cy="39" r="6.5" fill="#2a0d08"/><circle cx="57" cy="36" r="2.2" fill="#fff"/><circle cx="87" cy="36" r="2.2" fill="#fff"/><path d="M50 64Q68 77 90 66" fill="none" stroke="#2a0d08" stroke-width="4" stroke-linecap="round"/><g transform="translate(80 23) rotate(6) scale(1.3)">${hatArt(opt.hat)}</g>`;
 }
 function fresh() {
   home = false; document.body.dataset.view = 'game'; reset(); const l = L();
@@ -491,8 +516,9 @@ function ui() {
   $('info').textContent = l ? 'Level ' + (opt.lvl + 1) + ': ' + l.n : 'Endless mode';
   const sub = on.length && state === 'run' ? on.map(([t, c]) => `<i style="background:${c}">${t}</i>`).join('') : SPEEDS[opt.speed][0];
   if (sub !== shown) $('sub').innerHTML = shown = sub;
-  for (const [id, v] of [['sound', opt.sound], ['buzz', opt.buzz], ['steer', opt.stick], ['look', opt.pixel], ['walls', opt.walls]]) $(id).setAttribute('aria-checked', !!v);
-  document.body.dataset.steer = opt.stick ? 'stick' : 'pad';
+  for (const [id, v] of [['sound', opt.sound], ['buzz', opt.buzz], ['look', opt.pixel], ['walls', opt.walls]]) $(id).setAttribute('aria-checked', !!v);
+  document.body.dataset.steer = opt.stick ? 'stick' : 'pad'; $('feelbox').hidden = !opt.stick;
+  for (const [id, v] of [['steer', +opt.stick], ['feel', opt.feel]]) for (const b of $(id).children) b.setAttribute('aria-pressed', +b.dataset.v === v);
   $('pause').disabled = state !== 'run';
   $('arank').hidden = !arena() || home; if (arena() && !home) arenaUi();
 }
@@ -593,7 +619,7 @@ function step() {
     if (!L() && opt.speed === 2 && eaten % 15 === 0 && rivals.length < 3) addRival();
     food = free();
     if (!food) return end(true);
-  } else tailWas = snake.pop();
+  } else leave(tailWas = snake.pop());
   if (bonus) {
     if (hit(bonus.p)) { const n = pts * (3 + Math.ceil(bonus.left / 8)); score += n; pay(5 * k); save(); burst(bonus.p, ['#d6286b', '#ffd9e6'], 18); pop(bonus.p, '+' + n); bonus = null; beep(784, 988, 1319); opt.buzz && native.buzz('treat'); }
     else if (--bonus.left <= 0) bonus = null;
@@ -622,7 +648,7 @@ function burst([x, y], colors, n) {
 function pop([x, y], text, extra = '') { pops.push({x:Math.min(Math.max(x + .5, 2), N - 2), y:Math.max(y, 1.4), s:extra ? extra + ' ' + text : text, big:!!extra, t:0}); }
 function shake(n) { if (!still.matches) cv.parentElement.animate?.([0, -n, n * .8, -n * .6, n * .4, 0].map((v, i) => ({transform:`translate(${v}px,${i % 2 ? v * .5 : -v * .3}px)`})), {duration:320}); }
 function effects(dt) {
-  bits = bits.filter(b => (b.t += dt) < b.d); pops = pops.filter(p => (p.t += dt) < .9);
+  bits = bits.filter(b => (b.t += dt) < b.d); pops = pops.filter(p => (p.t += dt) < .9); trail = trail.filter(p => (p.t += dt) < p.d);
   for (const b of bits) {
     b.x += b.a * dt; b.y += b.b * dt; b.b += 14 * dt; const r = b.r * (1 - b.t / b.d * .7);
     if (opt.pixel) { g.fillStyle = '#23291c'; g.fillRect(b.x - r, b.y - r, r * 2, r * 2); } else dot(b.x, b.y, r, b.c);
@@ -645,6 +671,45 @@ function crawl() {
   }
 }
 
+/* the trail: small things the tail leaves behind. They fade in about a second and never touch the game. */
+let trail = [];
+function leave([x, y]) {
+  if (opt.trail === 'none' || opt.pixel) return;
+  for (let i = 0; i < 2; i++) trail.push({x:x + .2 + Math.random() * .6, y:y + .2 + Math.random() * .6, a:Math.random() * 6.3, r:.7 + Math.random() * .6, c:TRAILS[opt.trail][2][Math.floor(Math.random() * 3)], v:Math.random() - .5, t:0, d:.8 + Math.random() * .6});
+}
+function speck(kind, r, c) {
+  if (kind === 'petals') { oval(0, 0, .19 * r, .11 * r, c); oval(.05 * r, 0, .08 * r, .03 * r, '#e0558c70'); }
+  if (kind === 'sparkles') { const s = .24 * r; g.beginPath(); for (let i = 0; i < 8; i++) { const q = i % 2 ? s * .3 : s; g.lineTo(Math.cos(i * Math.PI / 4) * q, Math.sin(i * Math.PI / 4) * q); } g.closePath(); g.lineJoin = 'round'; g.lineWidth = .07; g.strokeStyle = '#a8600890'; g.stroke(); g.fillStyle = c; g.fill(); }
+  if (kind === 'bubbles') { dot(0, 0, .16 * r, c + '60'); g.strokeStyle = c; g.lineWidth = .045; g.beginPath(); g.arc(0, 0, .16 * r, 0, 7); g.stroke(); dot(-.06 * r, -.06 * r, .04 * r, '#fff'); }
+}
+function drawTrail() {
+  if (opt.trail === 'none' || opt.pixel) return;
+  for (const p of trail) {
+    const f = p.t / p.d, m = still.matches ? 0 : p.t, up = opt.trail === 'bubbles' ? -.7 : .25;
+    g.save(); g.globalAlpha = Math.min(1, (1 - f) * 1.6) * .9; g.translate(p.x + p.v * m * .7, p.y + up * m); g.rotate(opt.trail === 'bubbles' ? 0 : p.a + p.v * m * 4); speck(opt.trail, p.r * (opt.trail === 'sparkles' ? 1 - f * .6 : 1), p.c); g.restore();
+  }
+}
+/* seeds, scales or stars, one set for each square of the body */
+function marks(kind, cells) {
+  if (kind) cells.forEach(([x, y], i) => {
+    if (!i) return; const [a, b] = delta(cells[i], cells[i - 1]);
+    g.save(); g.translate(x + .5, y + .5); g.rotate(Math.atan2(b, a));
+    if (kind === 'seeds') for (const s of [-.25, .25]) oval(s, 0, .075, .045, MARK.seeds);
+    if (kind === 'scales') for (const s of [-.25, .25]) { g.fillStyle = MARK.scales; g.beginPath(); g.moveTo(s + .13, 0); g.lineTo(s - .09, -.15); g.lineTo(s - .03, 0); g.lineTo(s - .09, .15); g.fill(); }
+    if (kind === 'stars') for (const [p, q, r] of [[-.3, -.12, .05], [-.05, .16, .035], [.2, -.05, .06], [.36, .15, .03]]) dot(p, q, r, MARK.stars);
+    g.restore();
+  });
+}
+function horns() { for (const s of [-1, 1]) { g.fillStyle = '#ffc93f'; g.strokeStyle = '#5e0f1a'; g.lineWidth = .06; g.lineJoin = 'round'; g.beginPath(); g.moveTo(-.1, s * .3); g.lineTo(-.52, s * .56); g.lineTo(-.34, s * .22); g.closePath(); g.fill(); g.stroke(); } }
+const cut = {};
+/* hats stay upright and lean back a little, so they read well in every direction; x, y is the middle of the head */
+function wear(x, y, [a, b]) {
+  const all = HATS[opt.hat][2]; if (!all.length || opt.pixel) return;
+  const paths = cut[opt.hat] ||= all.map(([d, c]) => [new Path2D(d), c]);
+  g.save(); g.translate(x - a * .16, y - (b > 0 ? .2 : .3)); g.rotate(-a * .2); g.scale(.021, .021); g.lineJoin = 'round'; g.lineWidth = 4; g.strokeStyle = '#2a1410';
+  for (const [d] of paths) g.stroke(d); for (const [d, c] of paths) { g.fillStyle = c; g.fill(d); } g.restore();
+}
+
 /* drawing: one unit = one cell */
 function delta(a, b) { return [0, 1].map(i => { const d = b[i] - a[i]; return Math.abs(d) > 1 ? -Math.sign(d) : d; }); }
 /* when the step from a to b went through a burrow, this is the burrow it went into */
@@ -665,8 +730,8 @@ function seg(a, b, f, t) {
   line(a[0], a[1]); if (wrap) line(b[0] - dx, b[1] - dy);
 }
 function paint(c) {
-  if (c !== 'rainbow') return c;
-  const r = g.createLinearGradient(0, 0, N, N); for (let i = 0; i <= 12; i++) r.addColorStop(i / 12, RAIN[i % 6]); return r;
+  if (!BLEND[c]) return c;
+  const r = g.createLinearGradient(0, 0, N, N); for (let i = 0; i <= 12; i++) r.addColorStop(i / 12, BLEND[c][0][i % 6]); return r;
 }
 function body(t, w, color, ox = 0, oy = 0, dash) {
   g.save(); g.translate(ox, oy); g.beginPath();
@@ -728,7 +793,7 @@ function drawRival(q, t) {
     if (q.tail) { const e = c.at(-1); g.lineTo(q.tail[0] + (e[0] - q.tail[0]) * t + .5 + o, q.tail[1] + (e[1] - q.tail[1]) * t + .5 + o * 2); }
     g.lineWidth = w; g.strokeStyle = color; g.lineCap = g.lineJoin = 'round'; g.stroke();
   };
-  trace(.72, '#0a322933', .07); trace(.78, '#17172a'); trace(.6, '#45476b'); trace(.16, '#ff6464');
+  trace(.72, '#0a322933', .07); if (opt.garden === 'night' || opt.garden === 'lantern') trace(.92, '#ffffff80'); trace(.78, '#17172a'); trace(.6, '#45476b'); trace(.16, '#ff6464');
   g.save(); g.translate(hx + .5, hy + .5); g.rotate(Math.atan2(by - ay, bx - ax));
   oval(.06, 0, .52, .47, '#17172a'); oval(.06, 0, .44, .4, '#45476b');
   for (const s of [-1, 1]) { dot(.16, s * .25, .16, '#ffe86b'); dot(.22, s * .24, .07, '#17172a'); g.strokeStyle = '#17172a'; g.lineWidth = .1; g.beginPath(); g.moveTo(.02, s * .42); g.lineTo(.34, s * .17); g.stroke(); }
@@ -746,20 +811,30 @@ function beetle(b, t) {
 function head(t) {
   const S = SKINS[opt.skin], into = hop(snake[1], snake[0]), d = delta(snake[1], into || snake[0]), one = (x, y) => {
     if (shield || grace) { g.strokeStyle = '#7a4fd0'; g.lineWidth = .1; g.beginPath(); g.arc(x + .5, y + .5, .72, 0, 7); g.stroke(); g.fillStyle = '#b79af533'; g.fill(); }
-    const base = paint(S[3]);
     g.save(); g.translate(x + .5, y + .5); g.rotate(Math.atan2(d[1], d[0]));
     g.strokeStyle = '#a3123f'; g.lineWidth = .08; g.lineCap = 'round'; g.beginPath(); g.moveTo(.4, 0); g.lineTo(.68, 0); g.lineTo(.8, -.1); g.moveTo(.68, 0); g.lineTo(.8, .1); g.stroke();
-    oval(.06, 0, .54, .49, S[2]); oval(.06, 0, .47, .42, S[3] === 'rainbow' ? '#ff7a5c' : base);
+    if (S[6] === 'scales') horns(); oval(.06, 0, .54, .49, S[2]); oval(.06, 0, .47, .42, plain(S[3]));
     for (const s of [-1, 1]) {
       dot(.16, s * .27, .18, '#fff');
       if (state === 'over' && !$('stars').innerHTML) { g.strokeStyle = '#2a0d08'; g.lineWidth = .07; g.beginPath(); g.moveTo(.08, s * .27 - .08); g.lineTo(.24, s * .27 + .08); g.moveTo(.24, s * .27 - .08); g.lineTo(.08, s * .27 + .08); g.stroke(); }
       else dot(.22, s * .27, .09, '#2a0d08');
     }
-    g.restore();
+    g.restore(); wear(x + .5, y + .5, d);
   };
   if (into) return t < .5 ? one(snake[1][0] + d[0] * t * 2, snake[1][1] + d[1] * t * 2) : one(...snake[0]);
   one(snake[1][0] + d[0] * t, snake[1][1] + d[1] * t);
   if (snake[1][0] + d[0] !== snake[0][0] || snake[1][1] + d[1] !== snake[0][1]) one(snake[0][0] - d[0] * (1 - t), snake[0][1] - d[1] * (1 - t));
+}
+/* small decorations on the ground; pale and flat, so nobody takes them for food */
+function bloom(x, y, c) {
+  const kind = GARDENS[opt.garden][6]; x += .5; y += .5;
+  if (kind === 'sweets') {
+    g.save(); g.translate(x, y); g.rotate(-.5); g.globalAlpha = .75; g.fillStyle = c; for (const s of [-1, 1]) { g.beginPath(); g.moveTo(s * .1, 0); g.lineTo(s * .3, -.12); g.lineTo(s * .3, .12); g.fill(); }
+    dot(0, 0, .15, c); g.strokeStyle = '#fff'; g.lineWidth = .05; g.beginPath(); g.moveTo(-.05, -.12); g.lineTo(-.05, .12); g.moveTo(.06, -.12); g.lineTo(.06, .12); g.stroke(); g.restore();
+  } else if (kind === 'lanterns') {
+    const r = g.createRadialGradient(x, y, .05, x, y, .95); r.addColorStop(0, '#ffc86a58'); r.addColorStop(1, '#ffc86a00'); g.fillStyle = r; g.fillRect(x - .95, y - .95, 1.9, 1.9);
+    g.globalAlpha = .8; oval(x, y, .15, .18, '#d9713a'); oval(x, y, .08, .17, c); g.fillStyle = '#3a2030'; g.fillRect(x - .08, y - .21, .16, .05); g.fillRect(x - .08, y + .16, .16, .05); g.globalAlpha = 1;
+  } else { for (let i = 0; i < 5; i++) dot(x + Math.cos(i * 1.257) * .13, y + Math.sin(i * 1.257) * .13, .09, c); dot(x, y, .07, '#ffc23d'); }
 }
 /* ground, ponds and rocks do not move, so they are drawn once and kept */
 var paper, props;
@@ -775,13 +850,14 @@ function ground() {
     (l.h || []).forEach(([a, b, c, d], i) => { for (const [x, y] of [[a, b], [c, d]]) { g.fillStyle = '#23291c'; g.fillRect(x, y, 1, 1); g.fillStyle = '#cdd3b4'; if (i) { g.fillRect(x + .18, y + .18, .64, .64); g.fillStyle = '#23291c'; g.fillRect(x + .36, y + .36, .28, .28); } else g.fillRect(x + .2, y + .2, .6, .6); } });
     g = main; return;
   }
-  const [, , a, b, tuft, petal] = GARDENS[opt.garden];
+  const [, , a, b, tuft, petal] = GARDENS[opt.garden], blooms = [];
   for (let x = 0; x < N; x++) for (let y = 0; y < N; y++) {
     g.fillStyle = (x + y) % 2 ? a : b; g.fillRect(x, y, 1.02, 1.02);
     const h = (x * 31 + y * 57 + x * y * 7) % 23;
     if (h === 3) { g.strokeStyle = tuft; g.lineWidth = .07; g.lineCap = 'round'; g.beginPath(); g.moveTo(x + .5, y + .7); g.lineTo(x + .35, y + .4); g.moveTo(x + .5, y + .7); g.lineTo(x + .52, y + .32); g.moveTo(x + .5, y + .7); g.lineTo(x + .68, y + .42); g.stroke(); }
-    if (h === 11) { for (let i = 0; i < 5; i++) dot(x + .5 + Math.cos(i * 1.257) * .13, y + .5 + Math.sin(i * 1.257) * .13, .09, petal); dot(x + .5, y + .5, .07, '#ffc23d'); }
+    if (h === 11) blooms.push([x, y]);
   }
+  for (const [x, y] of blooms) bloom(x, y, petal);
   const box = (x, y, w, h, r, c) => { g.fillStyle = c; g.beginPath(); g.roundRect(x, y, w, h, r); g.fill(); };
   g = things;
   for (const [x, y, w, h] of l.p || []) {
@@ -839,8 +915,8 @@ function draw(t) {
   if (treat) { ring(treat.p, treat.left / FRUITS[treat.k][3], FRUITS[treat.k][1]); fruit(treat.k, ...treat.p); }
   if (bonus) star(bonus);
   if (item) { ring(item.p, item.left / 60, POWERS[item.k][1]); token(item.k, ...item.p); }
-  const S = SKINS[opt.skin];
-  body(t, .74, '#0a322933', .08, .16); body(t, .8, S[2]); body(t, .64, S[3]); if (S[5]) body(t, .64, S[5], 0, 0, true); body(t, .18, S[4]);
+  const S = SKINS[opt.skin]; drawTrail();
+  body(t, .74, '#0a322933', .08, .16); body(t, .8, S[2]); body(t, .64, S[3]); if (S[5]) body(t, .64, S[5], 0, 0, true); body(t, .18, S[4]); marks(S[6], snake);
   g.globalAlpha = pow.clear ? faint : 1; for (const b of bugs) beetle(b, t); g.globalAlpha = 1;
   head(t);
   if (fly) { const f = fly.n += .09, h = snake[0]; if (f >= 1) fly = null; else mango([fly.p[0] + (h[0] - fly.p[0]) * f, fly.p[1] + (h[1] - fly.p[1]) * f], 1 - f * .6); }
@@ -863,7 +939,7 @@ function listLevels() {
   $('about').textContent = 'Levels ' + (from + 1) + ' to ' + (from + 20) + '. ' + WORLDS[page][1];
   $('got').textContent = set.reduce((n, _, i) => n + (stars[pick][from + i] || 0), 0) + ' of 60 stars';
   $('lv').innerHTML = set.map((l, k) => {
-    const i = from + k, ok = !i || cleared(i - 1) || cleared(i), got = stars[pick][i] || 0;
+    const i = from + k, ok = unlocked(pick, i), got = stars[pick][i] || 0;
     return `<button data-i="${i}" ${ok ? '' : 'disabled'} class="${opt.mode === 'levels' && i === opt.lvl && ok ? 'now' : ''}" aria-label="Level ${i + 1}, ${l.n}, ${ok ? got + ' of 3 stars' : 'locked'}">${i + 1}<small>${ok ? stars3(got) : 'Locked'}</small></button>`;
   }).join('');
 }
@@ -876,45 +952,76 @@ $('pw').innerHTML = Object.keys(POWERS).map(k => `<canvas width="80" height="80"
 $('pw').innerHTML += '<h3>Fruits</h3>' + Object.keys(FRUITS).map(k => `<canvas width="80" height="80" data-f="${k}"></canvas><div><b>${FRUITS[k][0]}.</b> ${FRUITS[k][2]}</div>`).join('');
 for (const c of $('pw').querySelectorAll('canvas')) { const m = g; g = c.getContext('2d'); g.scale(76, 76); if (c.dataset.k) token(c.dataset.k, .025, .025); else fruit(c.dataset.f, .025, .025); g = m; }
 const wave = (c, w, x = '') => `<path d="M16 38Q38 4 62 29T112 26" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${x}/>`;
-const pic = s => { const c = s[3] === 'rainbow' ? 'url(#rb)' : s[3], e = s[3] === 'rainbow' ? '#ff7a5c' : s[3];
-  return `<svg viewBox="0 0 140 58" aria-hidden="true"><defs><linearGradient id="rb" gradientUnits="userSpaceOnUse" x1="14" x2="114">${RAIN.map((r, i) => `<stop offset="${i / 5}" stop-color="${r}"/>`)}</linearGradient></defs>${wave(s[2], 19)}${wave(c, 14)}${s[5] ? wave(s[5], 14, 'stroke-linecap="butt" stroke-dasharray="5 9"').replace('stroke-linecap="round" ', '') : ''}${wave(s[4], 4)}<ellipse cx="115" cy="27" rx="14" ry="12" fill="${s[2]}"/><ellipse cx="115" cy="27" rx="12" ry="10" fill="${e}"/><circle cx="117" cy="20" r="4.5" fill="#fff"/><circle cx="117" cy="34" r="4.5" fill="#fff"/><circle cx="119" cy="20" r="2.2" fill="#2a0d08"/><circle cx="119" cy="34" r="2.2" fill="#2a0d08"/></svg>`; };
+const pic = s => { const id = 'rb-' + s[3], c = BLEND[s[3]] ? `url(#${id})` : s[3], e = plain(s[3]);
+  return `<svg viewBox="0 0 140 58" aria-hidden="true">${BLEND[s[3]] ? `<defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="14" x2="114">${BLEND[s[3]][0].map((r, i) => `<stop offset="${i / 5}" stop-color="${r}"/>`).join('')}</linearGradient></defs>` : ''}${wave(s[2], 19)}${wave(c, 14)}${s[5] ? wave(s[5], 14, 'stroke-linecap="butt" stroke-dasharray="5 9"').replace('stroke-linecap="round" ', '') : ''}${wave(s[4], 4)}${s[6] ? wave(MARK[s[6]], s[6] === 'scales' ? 6 : 3.5, `stroke-dasharray="${s[6] === 'scales' ? '3 6' : '0 8'}"`).replace(s[6] === 'scales' ? 'stroke-linecap="round" ' : '~', '') : ''}${s[6] === 'scales' ? '<path d="M112 18L98 8L106 22ZM112 36L98 46L106 32Z" fill="#ffc93f" stroke="#5e0f1a" stroke-width="1.500"/>' : ''}<ellipse cx="115" cy="27" rx="14" ry="12" fill="${s[2]}"/><ellipse cx="115" cy="27" rx="12" ry="10" fill="${e}"/><circle cx="117" cy="20" r="4.5" fill="#fff"/><circle cx="117" cy="34" r="4.5" fill="#fff"/><circle cx="119" cy="20" r="2.2" fill="#2a0d08"/><circle cx="119" cy="34" r="2.2" fill="#2a0d08"/></svg>`; };
 const tile = s => `<i style="background:repeating-conic-gradient(${s[2]} 0 25%,${s[3]} 0 50%) 0 0/29px 29px"></i>`;
+const model = (s, id) => { const k = SKINS[opt.skin]; return `<svg viewBox="0 0 140 58" aria-hidden="true"><ellipse cx="70" cy="53" rx="25" ry="20" fill="${k[2]}"/><ellipse cx="70" cy="53" rx="22" ry="17" fill="${plain(k[3])}"/>${[61, 79].map(x => `<circle cx="${x}" cy="46" r="6.500" fill="#fff"/><circle cx="${x}" cy="47" r="3.200" fill="#2a0d08"/>`).join('')}<g transform="translate(70 35)">${hatArt(id)}</g></svg>`; };
+const trailPic = (s, id) => {
+  const at = [[14, 37, 1], [30, 20, .8], [44, 36, 1.2], [60, 22, 1], [76, 38, .9], [88, 22, 1.2]], k = SKINS[opt.skin], shape = {petals:'M-9 0Q0-9 9 0Q0 9-9 0Z', sparkles:'M0-10L2.500-2.500L10 0L2.500 2.500L0 10L-2.500 2.500L-10 0L-2.500-2.500Z', bubbles:ball(0, 0, 7)}[id];
+  return `<svg viewBox="0 0 140 58" aria-hidden="true">${shape ? at.map(([x, y, r], i) => `<path d="${shape}" transform="translate(${x} ${y}) rotate(${id === 'petals' ? i * 50 : 0}) scale(${r})" fill="${s[2][i % 3]}${id === 'bubbles' ? '70' : ''}" ${id === 'petals' ? '' : `stroke="${id === 'bubbles' ? s[2][i % 3] : '#a86008'}" stroke-width="1.500"`}/>`).join('') : ''}<ellipse cx="116" cy="29" rx="16" ry="14" fill="${k[2]}"/><ellipse cx="116" cy="29" rx="13.500" ry="11.500" fill="${plain(k[3])}"/>${[21, 37].map(y => `<circle cx="119" cy="${y}" r="5" fill="#fff"/><circle cx="121" cy="${y}" r="2.500" fill="#2a0d08"/>`).join('')}</svg>`;
+};
+const SHOP = {skin:SKINS, hat:HATS, trail:TRAILS, garden:GARDENS};
 function openShop() {
   pause(); const fill = (box, all, kind, art) => $(box).innerHTML = Object.keys(all).map(id => {
     const s = all[id], mine = !s[1] || owned.includes(id), on = opt[kind] === id, short = s[1] - coins;
-    return `<div class="item">${art(s)}${s[0]}<button data-kind="${kind}" data-id="${id}" class="${mine ? 'own' : ''}" ${on || !mine && short > 0 ? 'disabled' : ''} aria-label="${s[0]}: ${on ? 'in use' : mine ? 'use' : s[1] + ' coins'}">${on ? 'In use' : mine ? 'Use' : (short > 0 ? '' : 'Buy ') + '<span class="coin"></span>' + s[1]}</button></div>`;
+    return `<div class="item">${art(s, id)}${s[0]}<button data-kind="${kind}" data-id="${id}" class="${mine ? 'own' : ''}" ${on || !mine && short > 0 ? 'disabled' : ''} aria-label="${s[0]}: ${on ? 'in use' : mine ? 'use' : s[1] + ' coins'}">${on ? 'In use' : mine ? 'Use' : (short > 0 ? '' : 'Buy ') + '<span class="coin"></span>' + s[1]}</button></div>`;
   }).join('');
-  fill('skins', SKINS, 'skin', pic); fill('gardens', GARDENS, 'garden', tile); ui();
+  fill('skins', SKINS, 'skin', pic); fill('hats', HATS, 'hat', model); fill('trails', TRAILS, 'trail', trailPic); fill('gardens', GARDENS, 'garden', tile); ui();
   if (!$('ds').open) $('ds').showModal();
 }
 $('ds').onclick = e => {
   const b = e.target.closest('[data-id]'); if (!b) return;
-  const {kind, id} = b.dataset, price = (kind === 'skin' ? SKINS : GARDENS)[id][1];
+  const {kind, id} = b.dataset, price = SHOP[kind][id][1];
   if (price && !owned.includes(id)) { if (coins < price) return; coins -= price; owned.push(id); beep(784, 988, 1319); }
-  opt[kind] = id; opt.pixel = false; paper = null; save(); hero(); openShop(); $('ds').querySelector('.x').focus();
+  opt[kind] = id; opt.pixel = false; paper = null; trail = []; save(); hero(); openShop(); $('ds').querySelector('.x').focus();
 };
 for (const d of [$('dl'), $('ds'), $('dr'), $('dt')]) d.querySelector('.x').onclick = () => d.close();
 $('levels').onclick = openLevels; $('shop').onclick = $('purse').onclick = openShop;
 document.querySelectorAll('.gear').forEach(b => b.onclick = () => { pause(); $('dt').showModal(); });
 
-/* top 10 on this device: endless mode with walls on, one list per difficulty */
-function openRanks(d) { pause(); pick = d; listRanks(); if (!$('dr').open) $('dr').showModal(); if (due) $('who').select(); }
-function listRanks() {
-  picker('diff3', pick); $('form').hidden = !due; $('diff3').hidden = !!due;
-  if (due) { $('mine').textContent = due.s + ' points on ' + SPEEDS[due.d][0]; if (!$('who').value) $('who').value = who; }
-  const list = ranks[pick];
-  $('rows').replaceChildren(...list.map((e, i) => {
-    const li = document.createElement('li'); if (e === mine) li.className = 'me';
-    for (const v of [i + 1, e.n, e.s]) { const c = document.createElement('span'); c.textContent = v; li.append(c); }
+/* top 10: endless mode with walls on, or the arena, for each difficulty.
+   World asks Game Center. This iPhone shows the names saved here, and stands in when Game Center cannot be reached. */
+let tab = 'endless', world = native.listed, ask = 0;
+const board = () => tab === 'arena' ? 'a' + pick : pick;
+function openRanks(d, game = 'endless') { pause(); pick = d; tab = game; world = native.listed && !due; listRanks(); if (!$('dr').open) $('dr').showModal(); if (due) $('who').select(); }
+function fillRows(list) {
+  $('rows').replaceChildren(...list.map(e => {
+    const li = document.createElement('li'); li.className = (e.me ? 'me' : '') + (e.gap ? ' gap' : '');
+    [e.rank, e.name, e.score].forEach((v, i) => { const c = document.createElement('span'); c.textContent = v; if (i === 1) c.className = 'n'; li.append(c); });
     return li;
   }));
-  $('none').hidden = !!list.length; $('clear').hidden = !list.length || !!due; $('clear').textContent = 'Clear this list'; $('clear').dataset.sure = '';
-  $('world').hidden = !native.ranked || !!due; $('wmsg').textContent = ''; $('wrank').textContent = 'World ranking: ' + SPEEDS[pick][0];
-  $('join').hidden = !!due; $('join').textContent = 'Play for the ' + SPEEDS[pick][0] + ' top 10';
 }
-const world = board => native.ranking(board).then(ok => { if (!ok) $('wmsg').textContent = "To see this, sign in to Game Center in your iPhone's Settings, then close and reopen the game."; });
-$('wrank').onclick = () => world(pick); $('srank').onclick = () => world('stars');
-$('ranks').onclick = () => openRanks(due ? due.d : opt.speed);
+function localRows() {
+  if (tab === 'arena') { const s = best['a' + pick]; return s ? [{rank:1, name:'Your best', score:s}] : []; }
+  return ranks[pick].map((e, i) => ({rank:i + 1, name:e.n, score:e.s, me:e === mine}));
+}
+function listRanks() {
+  const now = ++ask, arenaTab = tab === 'arena', level = SPEEDS[pick][0];
+  picker('diff3', pick); $('form').hidden = !due; $('tabs').hidden = !!due;
+  if (due) { $('mine').textContent = due.s + ' points on ' + SPEEDS[due.d][0]; if (!$('who').value) $('who').value = who; }
+  for (const b of $('which').children) b.setAttribute('aria-pressed', b.dataset.m === tab);
+  for (const b of $('where').children) b.setAttribute('aria-pressed', !!+b.dataset.w === world);
+  $('where').hidden = !native.listed; $('wrank').textContent = native.listed ? 'Full ranking' : 'World ranking'; $('world').hidden = !native.ranked || !!due; $('wmsg').textContent = '';
+  const local = () => {
+    const list = localRows(); fillRows(list); $('none').textContent = 'No scores here yet. Be the first.'; $('none').hidden = !!list.length;
+    $('clear').hidden = arenaTab || !list.length || !!due; $('clear').textContent = 'Clear this list'; $('clear').dataset.sure = '';
+  };
+  $('join').hidden = !!due; $('join').textContent = arenaTab ? 'Play the ' + level + ' arena' : 'Play for the ' + level + ' top 10';
+  $('note').textContent = (arenaTab ? 'Points from one arena match.' : 'Endless mode with walls on.') + (world ? ' New scores can take a few minutes to appear.' : arenaTab ? '' : ' This list stays on this device.');
+  if (!world) return local();
+  fillRows([]); $('clear').hidden = true; $('none').hidden = false; $('none').textContent = 'Loading the world top 10...';
+  native.top(board()).then(r => {
+    if (now !== ask) return;   /* the player has already moved to another list */
+    if (r.why) { local(); $('wmsg').textContent = (r.why === 'signin' ? "To see players around the world, sign in to Game Center in your iPhone's Settings, then close and reopen the game." : 'The world top 10 could not be loaded. Check your connection and try again.') + (localRows().length ? ' Here are the scores on this iPhone.' : ''); return; }
+    const list = r.entries.slice(0, 10); if (r.mine && !list.some(e => e.me)) list.push({...r.mine, me:true, gap:true});
+    fillRows(list); $('none').hidden = !!list.length; $('none').textContent = 'No scores in the world yet. Be the first.';
+  });
+}
+const full = id => { const now = ask; native.ranking(id).then(ok => { if (!ok && now === ask) $('wmsg').textContent = "To see this, sign in to Game Center in your iPhone's Settings, then close and reopen the game."; }); };
+$('wrank').onclick = () => full(board()); $('srank').onclick = () => full('stars');
+$('ranks').onclick = () => openRanks(due ? due.d : opt.speed, !due && opt.mode === 'arena' ? 'arena' : 'endless');
+$('which').onclick = e => { const b = e.target.closest('[data-m]'); if (b) { tab = b.dataset.m; listRanks(); } };
+$('where').onclick = e => { const b = e.target.closest('[data-w]'); if (b) { world = !!+b.dataset.w; listRanks(); } };
 $('diff3').onclick = e => { const b = e.target.closest('[data-s]'); if (b) { pick = +b.dataset.s; listRanks(); $('diff3').querySelector('[aria-pressed=true]').focus(); } };
 $('form').onsubmit = e => {
   e.preventDefault(); if (!due) return;
@@ -924,7 +1031,7 @@ $('form').onsubmit = e => {
   show('Score saved', 'Pass the device on, or try to beat it yourself.', 'Play again', again, 'Choose a level', openLevels);
   $('join').focus();
 };
-$('join').onclick = () => { $('dr').close(); opt.speed = pick; opt.mode = 'endless'; opt.walls = true; save(); fresh(); };
+$('join').onclick = () => { $('dr').close(); opt.speed = pick; opt.mode = tab; if (tab === 'endless') opt.walls = true; save(); fresh(); };
 $('clear').onclick = () => {
   if (!$('clear').dataset.sure) { $('clear').dataset.sure = 1; $('clear').textContent = 'Tap again to erase the ' + SPEEDS[pick][0] + ' list'; return; }
   ranks[pick] = []; save(); listRanks(); $('join').focus();
@@ -938,7 +1045,7 @@ let A = null;
 const at = (x, y) => y * AW + x, inside = (x, y) => x >= 0 && y >= 0 && x < AW && y < AW;
 function arenaReset() {
   due = null; dir = 'right'; queue = []; tailWas = null; held = false; grace = 0; shield = false; snake = [[7, 8], [6, 8], [5, 8], [4, 8]]; food = bonus = item = fly = treat = null;
-  pow = {slow:0, magnet:0, double:0, hot:0, clear:0}; combo = left = eaten = score = steps = acc = 0; bits = []; pops = []; solid = new Set(); track = new Set(); holes = new Map(); gates = []; bugs = []; roads = []; rivals = []; groups = []; ghost = new Set(); paper = null; state = 'ready';
+  pow = {slow:0, magnet:0, double:0, hot:0, clear:0}; combo = left = eaten = score = steps = acc = 0; bits = []; pops = []; trail = []; solid = new Set(); track = new Set(); holes = new Map(); gates = []; bugs = []; roads = []; rivals = []; groups = []; ghost = new Set(); paper = null; state = 'ready';
   $('gaps').innerHTML = ''; $('gaps').parentElement.classList.remove('nowall');
   const skins = Object.keys(SKINS).filter(k => k !== opt.skin);
   A = {snakes:[], food:new Map(), rocks:new Set(), clock:ROUND, wins:0, cam:[20, 20]};
@@ -990,7 +1097,7 @@ function arenaStep() {
   steps++; dir = queue.shift() || dir; const me = A.snakes[0]; me.d = DIR[dir];
   const taken = new Set(A.snakes.flatMap(s => s.out ? [] : s.cells.slice(0, -1).map(([x, y]) => at(x, y))));
   for (const s of A.snakes) if (!s.me && !s.out) think(s, taken);
-  for (const s of A.snakes) if (!s.out) { const [x, y] = s.cells[0]; s.cells.unshift([x + s.d[0], y + s.d[1]]); if (s.grow > 0) { s.grow--; s.tail = null; } else s.tail = s.cells.pop(); }
+  for (const s of A.snakes) if (!s.out) { const [x, y] = s.cells[0]; s.cells.unshift([x + s.d[0], y + s.d[1]]); if (s.grow > 0) { s.grow--; s.tail = null; } else { s.tail = s.cells.pop(); if (s.me) leave(s.tail); } }
   const live = A.snakes.filter(s => !s.out), body = new Map(); for (const s of live) s.cells.forEach(([x, y], i) => { if (i) { const k = at(x, y); body.set(k, [...body.get(k) || [], s]); } });
   const lost = [];
   for (const s of live) {
@@ -1024,20 +1131,20 @@ function arenaEnd(timeUp) {
   state = 'over'; act = act2 = null; const place = table().findIndex(s => s.me), k = 'a' + opt.speed, record = score > (best[k] || 0), was = coins;
   if (!timeUp) { shake(7); opt.buzz && native.buzz('crash'); }
   beep(...(timeUp && place < 3 ? [523, 659, 784, 1047] : [330, 247, 165])); ui();
-  pay(Math.floor(score / 4) + (timeUp ? [30, 20, 10][place] || 0 : 0)); if (record) best[k] = score; save();
+  pay(Math.floor(score / 4) + (timeUp ? [30, 20, 10][place] || 0 : 0)); if (record) best[k] = score; save(); native.rank(k, score);
   const done = () => { if (state !== 'over' || !arena() || home) return;
-    show(timeUp ? ['You win!', 'Second place!', 'Third place!'][place] || "Time's up" : 'Knocked out', (timeUp ? 'You finished ' + NTH[place] + ' of 6 with ' : 'You were ' + NTH[place] + ' of 6 with ') + score + ' points' + (A.wins ? ' and knocked out ' + A.wins : '') + '.' + (record && score ? ' That is your best yet.' : '') + (coins > was ? ' You earned ' + (coins - was) + ' coins.' : ''), 'Play again', again, null, null, timeUp && place < 3 ? 3 - place : 0); ui(); };
+    show(timeUp ? ['You win!', 'Second place!', 'Third place!'][place] || "Time's up" : 'Knocked out', (timeUp ? 'You finished ' + NTH[place] + ' of 6 with ' : 'You were ' + NTH[place] + ' of 6 with ') + score + ' points' + (A.wins ? ' and knocked out ' + A.wins : '') + '.' + (record && score ? ' That is your best yet.' : '') + (coins > was ? ' You earned ' + (coins - was) + ' coins.' : ''), 'Play again', again, 'See the top 10', () => openRanks(opt.speed, 'arena'), timeUp && place < 3 ? 3 - place : 0); ui(); };
   if (still.matches) done(); else setTimeout(done, 600);
 }
 function arenaUi() {
   const list = table(), place = list.findIndex(s => s.me), sec = Math.ceil(A.clock / 1000);
   $('info').textContent = 'Arena: ' + NTH[place] + ' of 6'; $('best').textContent = Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0');
   $('track').className = 'track'; $('fill').style.width = A.clock / ROUND * 100 + '%'; $('sub').textContent = shown = SPEEDS[opt.speed][0];
-  $('arank').innerHTML = list.slice(0, 3).concat(place > 2 ? [list[place]] : []).map(s => `<li class="${s.me ? 'you' : ''}"><i style="background:${SKINS[s.skin][3] === 'rainbow' ? '#b071ff' : SKINS[s.skin][3]}"></i><span>${s.name}</span><b>${s.score}</b></li>`).join('');
+  $('arank').innerHTML = list.slice(0, 3).concat(place > 2 ? [list[place]] : []).map(s => `<li class="${s.me ? 'you' : ''}"><i style="background:${SKINS[s.skin][3] === 'rainbow' ? '#b071ff' : plain(SKINS[s.skin][3])}"></i><span>${s.name}</span><b>${s.score}</b></li>`).join('');
 }
 function drawWorm(s, t) {
   const c = s.cells, S = SKINS[s.skin], [ax, ay] = c[1], [bx, by] = c[0], hx = ax + (bx - ax) * t, hy = ay + (by - ay) * t;
-  const tint = v => { if (v !== 'rainbow') return v; const r = g.createLinearGradient(hx - 8, hy - 8, hx + 8, hy + 8); RAIN.concat(RAIN).forEach((q, i) => r.addColorStop(i / 11, q)); return r; };
+  const tint = v => { if (!BLEND[v]) return v; const all = BLEND[v][0]; const r = g.createLinearGradient(hx - 8, hy - 8, hx + 8, hy + 8); all.concat(all).forEach((q, i) => r.addColorStop(i / 11, q)); return r; };
   const trace = (w, color, o = 0, dash) => {
     g.beginPath(); g.moveTo(hx + .5 + o, hy + .5 + o * 2); for (let i = 1; i < c.length; i++) g.lineTo(c[i][0] + .5 + o, c[i][1] + .5 + o * 2);
     if (s.tail) { const e = c.at(-1); g.lineTo(s.tail[0] + (e[0] - s.tail[0]) * t + .5 + o, s.tail[1] + (e[1] - s.tail[1]) * t + .5 + o * 2); }
@@ -1045,11 +1152,11 @@ function drawWorm(s, t) {
   };
   if (opt.pixel) { c.forEach(([x, y], i) => { g.fillStyle = g.strokeStyle = '#23291c'; g.lineWidth = .14; if (s.me) g.fillRect(x + .06, y + .06, .88, .88); else g.strokeRect(x + .14, y + .14, .72, .72); if (!i) { g.fillStyle = s.me ? '#cdd3b4' : '#23291c'; g.fillRect(x + .34, y + .34, .32, .32); } }); }
   else {
-    trace(.76, '#0a322933', .07); trace(.82, S[2]); trace(.66, S[3]); if (S[5]) trace(.66, S[5], 0, [.32, .68]); trace(.18, S[4]);
-    g.save(); g.translate(hx + .5, hy + .5); g.rotate(Math.atan2(by - ay, bx - ax)); oval(.06, 0, .56, .5, S[2]); oval(.06, 0, .48, .42, S[3] === 'rainbow' ? '#ff7a5c' : S[3]);
-    for (const q of [-1, 1]) { dot(.16, q * .27, .18, '#fff'); dot(.22, q * .27, .09, '#2a0d08'); } g.restore();
+    trace(.76, '#0a322933', .07); trace(.82, S[2]); trace(.66, S[3]); if (S[5]) trace(.66, S[5], 0, [.32, .68]); trace(.18, S[4]); marks(S[6], c);
+    g.save(); g.translate(hx + .5, hy + .5); g.rotate(Math.atan2(by - ay, bx - ax)); if (S[6] === 'scales') horns(); oval(.06, 0, .56, .5, S[2]); oval(.06, 0, .48, .42, plain(S[3]));
+    for (const q of [-1, 1]) { dot(.16, q * .27, .18, '#fff'); dot(.22, q * .27, .09, '#2a0d08'); } g.restore(); if (s.me) wear(hx + .5, hy + .5, [bx - ax, by - ay]);
   }
-  g.save(); g.translate(hx + .5, hy - .55); g.scale(.05, .05); g.font = '800 14px "Baloo 2",sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 4; g.lineJoin = 'round';
+  g.save(); g.translate(hx + .5, hy - (s.me && opt.hat !== 'none' && !opt.pixel ? 1 : .55)); g.scale(.05, .05); g.font = '800 14px "Baloo 2",sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 4; g.lineJoin = 'round';
   g.strokeStyle = opt.pixel ? '#cdd3b4' : '#0a3229'; g.fillStyle = opt.pixel ? '#23291c' : s.me ? '#ffc23d' : '#fff6df'; g.strokeText(s.name, 0, 0); g.fillText(s.name, 0, 0); g.restore();
 }
 function arenaDraw(t) {
@@ -1061,10 +1168,11 @@ function arenaDraw(t) {
   g.fillStyle = opt.pixel ? '#23291c' : '#e67a4c'; g.fillRect(-.35, -.35, AW + .7, AW + .7); g.fillStyle = opt.pixel ? '#cdd3b4' : a; g.fillRect(0, 0, AW, AW);
   if (!opt.pixel) {
     g.fillStyle = b; for (let y = y0; y <= y1; y++) for (let x = x0 + ((x0 + y) % 2); x <= x1; x += 2) g.fillRect(x, y, 1, 1);
-    for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { const h = (x * 31 + y * 57 + x * y * 7) % 29; if (h === 3) { g.strokeStyle = tuft; g.lineWidth = .07; g.lineCap = 'round'; g.beginPath(); for (const p of [.35, .52, .68]) { g.moveTo(x + .5, y + .7); g.lineTo(x + p, y + .38); } g.stroke(); } else if (h === 11) { for (let i = 0; i < 5; i++) dot(x + .5 + Math.cos(i * 1.257) * .13, y + .5 + Math.sin(i * 1.257) * .13, .09, petal); dot(x + .5, y + .5, .07, '#ffc23d'); } }
+    for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { const h = (x * 31 + y * 57 + x * y * 7) % 29; if (h === 3) { g.strokeStyle = tuft; g.lineWidth = .07; g.lineCap = 'round'; g.beginPath(); for (const p of [.35, .52, .68]) { g.moveTo(x + .5, y + .7); g.lineTo(x + p, y + .38); } g.stroke(); } else if (h === 11) bloom(x, y, petal); }
   }
   for (const k of A.rocks) { const X = k % AW, Y = Math.floor(k / AW); if (!seen(X, Y)) continue; if (opt.pixel) { g.fillStyle = '#5d654c'; for (const [p, q] of [[.04, .04], [.54, .04], [.04, .54], [.54, .54]]) g.fillRect(X + p, Y + q, .42, .42); } else { g.fillStyle = '#5c5a66'; g.beginPath(); g.roundRect(X + .02, Y + .04, .96, .92, .3); g.fill(); g.fillStyle = '#918e9c'; g.beginPath(); g.roundRect(X + .06, Y + .06, .86, .7, .26); g.fill(); oval(X + .36, Y + .26, .2, .09, '#c9c6d2', -.2); } }
   for (const [k, kind] of A.food) { const p = [k % AW, Math.floor(k / AW)]; if (!seen(...p)) continue; if (opt.pixel) { g.fillStyle = '#23291c'; for (const [i, j] of kind === 'durian' ? [[0,0],[1,0],[2,0],[0,1],[2,1],[0,2],[1,2],[2,2]] : [[1,0],[0,1],[2,1],[1,2]]) g.fillRect(p[0] + i / 3, p[1] + j / 3, .33, .33); } else if (kind === 'durian') fruit('durian', ...p); else mango(p, .85); }
+  drawTrail();
   for (const s of [...A.snakes].reverse()) if (!s.out && s.cells.length > 1 && s.cells.some(([x, y]) => seen(x, y, 2))) drawWorm(s, t);
   /* small map in the corner */
   const m = 4.4, mx = cx + half - m - .35, my = cy + half - m - .35, z = m / AW; g.globalAlpha = .72; g.fillStyle = opt.pixel ? '#cdd3b4' : '#0a3229'; g.beginPath(); g.roundRect(mx, my, m, m, .3); g.fill(); g.globalAlpha = 1;
@@ -1076,9 +1184,10 @@ function arenaDraw(t) {
 $('go').onclick = () => act?.(); $('alt').onclick = () => act2?.();
 $('pause').onclick = pause;
 const change = f => () => { f(); paper = null; save(); pause(); ui(); };
-$('diff').onclick = e => { const b = e.target.closest('[data-s]'); if (!b) return; opt.speed = +b.dataset.s; save(); welcome(); $('diff').querySelector('[aria-pressed=true]').focus(); };
+$('diff').onclick = e => { const b = e.target.closest('[data-s]'); if (!b) return; if (opt.speed !== +b.dataset.s) { opt.speed = +b.dataset.s; const i = LEVELS.findIndex((_, i) => !stars[opt.speed][i]); opt.lvl = i < 0 ? 0 : i; } save(); welcome(); $('diff').querySelector('[aria-pressed=true]').focus(); };
 $('walls').onclick = () => { opt.walls = !opt.walls; save(); if (!home && opt.mode === 'endless') fresh(); else ui(); };
-$('steer').onclick = change(() => opt.stick = !opt.stick);
+const choose = (id, set) => $(id).onclick = e => { const b = e.target.closest('[data-v]'); if (b) { set(+b.dataset.v); save(); ui(); } };
+choose('steer', v => opt.stick = !!v); choose('feel', v => opt.feel = v);
 $('look').onclick = change(() => opt.pixel = !opt.pixel);
 $('buzz').onclick = change(() => { opt.buzz = !opt.buzz; if (opt.buzz) native.buzz('treat'); });
 $('sound').onclick = change(() => { opt.sound = !opt.sound; beep(523, 659, 784); });
@@ -1091,26 +1200,43 @@ addEventListener('keydown', e => {
   if (KEYS[e.code]) { e.preventDefault(); if (!e.repeat) turn(KEYS[e.code]); }
   else if ((e.code === 'Space' || e.code === 'Enter') && e.target.tagName !== 'BUTTON') { e.preventDefault(); if (!e.repeat) state === 'run' ? pause() : act?.(); }
 });
-/* thumb steering: touch anywhere on the game screen and slide. Every short slide is a turn, so the thumb never has to lift. */
-const SLIDE = 12;
-let from = null, finger = null;
+/* thumb steering: touch the game screen and slide; the thumb never has to lift between turns.
+   A slide must be long enough (by sensitivity) and clearly in one direction, so a resting or drifting thumb does not turn the snake.
+   With arrow buttons chosen, slides count only on the board itself. */
+const SLIDE = [36, 25, 14], CLEAR = [1.7, 1.5, 1.2];
+let from = null, finger = null, press = null;
 const lean = d => { const [x, y] = d ? DIR[d] : [0, 0]; $('knob').style.transform = `translate(${x * 52}%,${y * 52}%)`; };
 const steer = (x, y) => { const d = Math.abs(x) > Math.abs(y) ? (x > 0 ? 'right' : 'left') : (y > 0 ? 'down' : 'up'); lean(d); turn(d); };
 $('game').addEventListener('pointerdown', e => {
-  if (finger !== null || e.target.closest('button')) return;
-  finger = e.pointerId; from = [e.clientX, e.clientY];
-  if (e.target.closest('#stick')) {   /* pressing one side of the joystick turns at once */
+  if (finger !== null || e.target.closest('button') || !opt.stick && !e.target.closest('.bed')) return;
+  finger = e.pointerId; from = [e.clientX, e.clientY]; press = null;
+  if (e.target.closest('#stick')) {   /* a quick tap on one side of the joystick turns that way when the thumb lifts */
     e.preventDefault(); const q = $('stick').getBoundingClientRect(), x = e.clientX - q.x - q.width / 2, y = e.clientY - q.y - q.height / 2;
-    if (Math.hypot(x, y) > q.width * .24) steer(x, y);
+    if (Math.hypot(x, y) > q.width * .24) press = {x, y, t:e.timeStamp};
   }
 });
 addEventListener('pointermove', e => {
   if (e.pointerId !== finger) return;
-  const x = e.clientX - from[0], y = e.clientY - from[1];
-  if (Math.max(Math.abs(x), Math.abs(y)) < SLIDE) return;
-  from = [e.clientX, e.clientY]; steer(x, y);
+  const x = e.clientX - from[0], y = e.clientY - from[1], big = Math.max(Math.abs(x), Math.abs(y)), small = Math.min(Math.abs(x), Math.abs(y)), need = SLIDE[opt.feel] ?? 25;
+  if (big < need || big < small * (CLEAR[opt.feel] ?? 1.5) && big < need * 2) return;
+  from = [e.clientX, e.clientY]; press = null; steer(x, y);
 });
-for (const n of ['pointerup', 'pointercancel']) addEventListener(n, e => { if (e.pointerId === finger) { finger = from = null; lean(); } });
+for (const n of ['pointerup', 'pointercancel']) addEventListener(n, e => {
+  if (e.pointerId !== finger) return;
+  if (n === 'pointerup' && press && e.timeStamp - press.t < 260) steer(press.x, press.y);
+  finger = from = press = null; lean();
+});
+/* right after a fast slide, a browser may swallow the next tap: if a button on the game screen was tapped but no click follows, click it here */
+let tapped = null, clicked = 0, ours = null;
+$('game').addEventListener('pointerdown', e => { const b = e.target.closest('button'); tapped = e.pointerType !== 'mouse' && b && !b.closest('.pad') ? {b, x:e.clientX, y:e.clientY} : null; }, true);
+addEventListener('click', e => {
+  const b = e.target.closest?.('button'); clicked++;
+  if (e.isTrusted && ours && ours.b === b && e.timeStamp - ours.t < 500) { e.preventDefault(); e.stopImmediatePropagation(); }
+}, true);
+addEventListener('pointerup', e => {
+  const p = tapped; tapped = null; if (!p || Math.hypot(e.clientX - p.x, e.clientY - p.y) > 14 || !p.b.contains(document.elementFromPoint(e.clientX, e.clientY))) return;
+  const n = clicked; setTimeout(() => { if (clicked === n && !p.b.disabled && p.b.isConnected) { ours = {b:p.b, t:performance.now()}; p.b.click(); } }, 90);
+}, true);
 document.addEventListener('visibilitychange', () => { if (document.hidden) { pause(); ac?.suspend?.(); } });
 addEventListener('blur', pause);
 
@@ -1125,7 +1251,8 @@ function start(d) {
   ui(); size.observe(cv); requestAnimationFrame(frame);
 }
 start();
-native.join().then(ok => { if (ok) native.rank('stars', allStars()); });
+/* scores made before signing in, or before a ranking existed, are sent when the game opens */
+native.join().then(ok => { if (ok) { native.rank('stars', allStars()); for (const d of [0, 1, 2]) { native.rank(d, best[d + 'w'] || 0); native.rank('a' + d, best['a' + d] || 0); } } });
 }
 </script>
 </body>
