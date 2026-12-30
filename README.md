@@ -56,7 +56,7 @@ The code is in `ios/App/App/CapacitorView.swift`, and the ranking ids are in `ww
 All seven: integer score, best score, high to low. The App ID on developer.apple.com needs **Game Center** ticked.
 
 ## Before you submit to the App Store
-- Put your support email in `PRIVACY.md`, and publish that text at a public web address. Apple asks for the link.
+- The support and privacy pages live in the public `snake-grove-site` repository. The game links to them from Settings, so keep that address working.
 - Screenshots are in `store/screenshots`. The icon is already in the app.
 - In App Store Connect, fill in the description, age rating, category (Games) and App Privacy (**Data Not Collected**, which is true for this version).
 
